@@ -1,0 +1,71 @@
+﻿file,psd_layer,type,blend_mode,opacity_%,visible,note
+Kuroki_Body_UV.png,Kuroki_Body_UV,smartobject,NORMAL,100,False,
+Mask/,Mask,group,PASS_THROUGH,100,False,
+Mask/Nail.png,Mask > Nail,pixel,NORMAL,100,True,
+Mask/Skin.png,Mask > Skin,pixel,NORMAL,62,True,
+Mask/Skin_mask.png,Mask > Skin,layer mask,,,,
+Mask/Base.png,Mask > Base,pixel,NORMAL,100,True,
+InnerStructure/,InnerStructure,group,PASS_THROUGH,100,True,
+InnerStructure/图层 2.png,InnerStructure > 图层 2,pixel,COLOR_BURN,100,True,
+InnerStructure/图层 1.png,InnerStructure > 图层 1,pixel,NORMAL,100,True,
+Pussy&Anal/,Pussy&Anal,group,PASS_THROUGH,100,True,
+Pussy&Anal/Pussy.png,Pussy&Anal > Pussy,pixel,NORMAL,100,True,
+Pussy&Anal/Anal.png,Pussy&Anal > Anal,pixel,NORMAL,100,True,
+Nipple/,Nipple,group,PASS_THROUGH,100,True,
+Nipple/Left.png,Nipple > Left,pixel,NORMAL,100,True,
+Nipple/Right.png,Nipple > Right,pixel,NORMAL,100,True,
+C3/,C3,group,PASS_THROUGH,100,False,
+C3/Flat.png,C3 > Flat,smartobject,NORMAL,100,False,
+C3/Detail.png,C3 > Detail,pixel,NORMAL,64,True,
+C3/Nail/,C3 > Nail,group,PASS_THROUGH,59,True,
+C3/Nail/Hand/,C3 > Nail > Hand,group,PASS_THROUGH,100,True,
+C3/Nail/Hand/_mask.png,C3 > Nail > Hand,group mask,,,,
+C3/Nail/Hand/LightHigh.png,C3 > Nail > Hand > LightHigh,pixel,LIGHTEN,64,True,
+C3/Nail/Hand/Light.png,C3 > Nail > Hand > Light,pixel,LIGHTEN,100,True,
+C3/Nail/Hand/ShadowBaseHand.png,C3 > Nail > Hand > ShadowBaseHand,pixel,MULTIPLY,100,True,"white base; look comes from the ""(effects)"" PNG"
+C3/Nail/Hand/ShadowBaseHand (effects).png,C3 > Nail > Hand > ShadowBaseHand,layer effects (rendered),NORMAL,100,True,approximation of Photoshop inner shadow/glow
+C3/Nail/Foot/,C3 > Nail > Foot,group,PASS_THROUGH,100,True,
+C3/Nail/Foot/_mask.png,C3 > Nail > Foot,group mask,,,,
+C3/Nail/Foot/LightHigh.png,C3 > Nail > Foot > LightHigh,pixel,LIGHTEN,80,True,
+C3/Nail/Foot/Light.png,C3 > Nail > Foot > Light,pixel,LIGHTEN,75,True,
+C3/Nail/Foot/ShadowBaseFoot.png,C3 > Nail > Foot > ShadowBaseFoot,pixel,MULTIPLY,100,True,"white base; look comes from the ""(effects)"" PNG"
+C3/Nail/Foot/ShadowBaseFoot (effects).png,C3 > Nail > Foot > ShadowBaseFoot,layer effects (rendered),NORMAL,100,True,approximation of Photoshop inner shadow/glow
+C3/Skin C3 Trans.png,C3 > Skin C3 Trans,pixel,NORMAL,100,True,
+C3/Trans.png,C3 > Trans,pixel,NORMAL,100,True,
+C3/Skin C3.png,C3 > Skin C3,smartobject,NORMAL,100,True,
+C3/Base.png,C3 > Base,pixel,NORMAL,100,False,
+C2/,C2,group,PASS_THROUGH,100,False,
+C2/Flat.png,C2 > Flat,smartobject,NORMAL,100,False,
+C2/Detail.png,C2 > Detail,pixel,NORMAL,40,True,
+C2/Nail/,C2 > Nail,group,PASS_THROUGH,100,True,
+C2/Nail/Hand/,C2 > Nail > Hand,group,PASS_THROUGH,100,True,
+C2/Nail/Hand/_mask.png,C2 > Nail > Hand,group mask,,,,
+C2/Nail/Hand/LightHigh.png,C2 > Nail > Hand > LightHigh,pixel,LIGHTEN,64,True,
+C2/Nail/Hand/Light.png,C2 > Nail > Hand > Light,pixel,LIGHTEN,100,True,
+C2/Nail/Hand/ShadowBaseHand.png,C2 > Nail > Hand > ShadowBaseHand,pixel,MULTIPLY,100,True,"white base; look comes from the ""(effects)"" PNG"
+C2/Nail/Hand/ShadowBaseHand (effects).png,C2 > Nail > Hand > ShadowBaseHand,layer effects (rendered),NORMAL,100,True,approximation of Photoshop inner shadow/glow
+C2/Nail/Foot/,C2 > Nail > Foot,group,PASS_THROUGH,100,True,
+C2/Nail/Foot/_mask.png,C2 > Nail > Foot,group mask,,,,
+C2/Nail/Foot/LightHigh.png,C2 > Nail > Foot > LightHigh,pixel,LIGHTEN,80,True,
+C2/Nail/Foot/Light.png,C2 > Nail > Foot > Light,pixel,LIGHTEN,75,True,
+C2/Nail/Foot/ShadowBaseFoot.png,C2 > Nail > Foot > ShadowBaseFoot,pixel,MULTIPLY,100,True,"white base; look comes from the ""(effects)"" PNG"
+C2/Nail/Foot/ShadowBaseFoot (effects).png,C2 > Nail > Foot > ShadowBaseFoot,layer effects (rendered),NORMAL,100,True,approximation of Photoshop inner shadow/glow
+C2/Skin C2.png,C2 > Skin C2,smartobject,NORMAL,100,True,
+C1/,C1,group,PASS_THROUGH,100,True,
+C1/Flat.png,C1 > Flat,pixel,NORMAL,100,False,
+C1/Detail.png,C1 > Detail,pixel,NORMAL,100,True,
+C1/Nail/,C1 > Nail,group,PASS_THROUGH,100,True,
+C1/Nail/Hand/,C1 > Nail > Hand,group,PASS_THROUGH,100,True,
+C1/Nail/Hand/_mask.png,C1 > Nail > Hand,group mask,,,,
+C1/Nail/Hand/LightHigh.png,C1 > Nail > Hand > LightHigh,pixel,LIGHTEN,64,True,
+C1/Nail/Hand/Light.png,C1 > Nail > Hand > Light,pixel,LIGHTEN,100,True,
+C1/Nail/Hand/ShadowBaseHand.png,C1 > Nail > Hand > ShadowBaseHand,pixel,MULTIPLY,100,True,"white base; look comes from the ""(effects)"" PNG"
+C1/Nail/Hand/ShadowBaseHand (effects).png,C1 > Nail > Hand > ShadowBaseHand,layer effects (rendered),NORMAL,100,True,approximation of Photoshop inner shadow/glow
+C1/Nail/Foot/,C1 > Nail > Foot,group,PASS_THROUGH,100,True,
+C1/Nail/Foot/_mask.png,C1 > Nail > Foot,group mask,,,,
+C1/Nail/Foot/LightHigh.png,C1 > Nail > Foot > LightHigh,pixel,LIGHTEN,80,True,
+C1/Nail/Foot/Light.png,C1 > Nail > Foot > Light,pixel,LIGHTEN,75,True,
+C1/Nail/Foot/ShadowBaseFoot.png,C1 > Nail > Foot > ShadowBaseFoot,pixel,MULTIPLY,100,True,"white base; look comes from the ""(effects)"" PNG"
+C1/Nail/Foot/ShadowBaseFoot (effects).png,C1 > Nail > Foot > ShadowBaseFoot,layer effects (rendered),NORMAL,100,True,approximation of Photoshop inner shadow/glow
+C1/Skin C1.png,C1 > Skin C1,pixel,NORMAL,100,True,
+Base.png,Base,pixel,NORMAL,100,True,
