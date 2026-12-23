@@ -1,0 +1,20 @@
+{
+  "name": "character-body",
+  "version": "1.0.0",
+  "description": "Standalone anime-body plugin",
+  "main": "src/index.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./character": "./src/character.js",
+    "./manifest": "./src/manifest.json"
+  },
+  "files": [
+    "src/",
+    "reference/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kilyakus/character-body.git"
+  }
+}
