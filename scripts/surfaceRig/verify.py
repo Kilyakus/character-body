@@ -4,6 +4,7 @@ from mathutils import Vector
 p=Path(sys.argv[-1]);bpy.ops.wm.open_mainfile(filepath=str(p.resolve()),use_scripts=False);D=bpy.data;b=D.objects['Body'];o=D.objects['Dick'];d=json.loads(b['BodySchema']);c=d['surfaceRig'];print('keys:',len(b.data.shape_keys.key_blocks),len(o.data.shape_keys.key_blocks),'groups',[g.name for g in b.vertex_groups if g.name.startswith(('Grab','Pin.'))]);print('rig',len(D.objects['BodyRig'].data.bones),'max shadow',max(x.color[0]for x in o.data.attributes['RearShadow'].data));b['Модуль']=True
 for state in [True,False]:
  b['Вульва']=state;b.update_tag();bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();bo=b.evaluated_get(dg);mo=o.evaluated_get(dg);P=mo.matrix_world.inverted()@bo.matrix_world;ids={x.value:i for i,x in enumerate(bo.data.attributes['Bind.Source'].data)};err=[]
+ extras=set(range(22180,22294))|set(range(22941,23055));assert extras<=set(d['female']['remove']);assert (extras & set(ids))==(extras if state else set())
  for r in d['seam']:
   if r[7]!=1:continue
   a,x,y=[P@bo.data.vertices[ids[i]].co for i in r[1:4]];n=(x-a).cross(y-a).normalized();v=a*r[4]+x*r[5]+y*r[6]+n*r[11];err.append((v-mo.data.vertices[r[0]].co).length)

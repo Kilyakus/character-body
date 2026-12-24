@@ -147,10 +147,21 @@ def install(meta=None):
  if not old:physics(b,d,c,meta)
  elif meta and 'ear' not in old:
   tmp=dict(d,grab76=[]);physics(b,tmp,c,meta)
+ extras=set(range(22180,22294))|set(range(22941,23055))
+ assert not any((i in extras)!=(j in extras) for i,j in (e.vertices for e in b.data.edges))
+ b.vertex_groups['Вульва · внутренняя сетка'].add(sorted(extras),1.,'REPLACE')
+ d['female']['remove']=sorted(set(d['female']['remove'])|extras)
+ for mod in o.modifiers:
+  if mod.type=='NODES' and mod.node_group.animation_data:
+   for fc in mod.node_group.animation_data.drivers:
+    if '*min(1,max(0,(b-.14)/.39))**2*(3-2*min(1,max(0,(b-.14)/.39)))' in fc.driver.expression:fc.driver.expression=fc.driver.expression.replace('*min(1,max(0,(b-.14)/.39))**2*(3-2*min(1,max(0,(b-.14)/.39)))','')
  handles(b,c)
  contact(b,o,dict(c,seam=d['seam']))
  if not old:shading(o,c)
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name("seam_material.py")))["apply"]()
  b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'));b['SurfaceRigVersion']=1
+ runpy.run_path(str(Path(__file__).with_name('gravity.py')))['install']()
  bpy.context.view_layer.update()
 if __name__=='__main__':
  import sys,gc,ctypes
