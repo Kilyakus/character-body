@@ -27,7 +27,19 @@ if 'runtime' not in sys.argv:
 for k in ['Shadow','Flat']:
  Image.merge('RGB',tuple(Image.open(D/f'{k}{i}.png') for i in range(1,4))).save(R/(k+'.png'))
 pr=json.loads((D/'Profile.json').read_text());lut=Image.new('RGB',(256,3));lut.putdata([tuple(c) for row in pr['ramps'] for c in row]);lut.resize((256,768),Image.Resampling.NEAREST).save(R/'Ramp.png');a=Image.open(D/'Accents.png');a.putalpha(Image.open(D/'Protection.png'));a.save(R/'Accents.png')
-for f in (S/'Module').glob('*.png'):shutil.copyfile(f,R/f.name)
+# Module: three lossless scalar masks, plus the original 16 bit occlusion.
+folder=M/'Module';folder.mkdir(exist_ok=True)
+if 'runtime' not in sys.argv:
+ r,g,b=Image.open(S/'Module/Dick.png').convert('RGB').split()
+ ImageChops.subtract(Image.new('L',r.size,230),r).save(folder/'Shadow.png')
+ ImageChops.subtract(r,g).save(folder/'Flush.png')
+ ImageChops.subtract(g,b,1,8).save(folder/'Detail.png')
+ shutil.copyfile(S/'Module/Dick_AO.png',folder/'AO.png')
+shadow,flush,detail=[Image.open(folder/(k+'.png')).convert('L') for k in ['Shadow','Flush','Detail']]
+Image.merge('RGB',(shadow,flush,detail)).save(R/'ModuleMasks.png');shutil.copyfile(folder/'AO.png',R/'Dick_AO.png')
+# Static display cache only, rebuilt from masks.
+r=ImageChops.subtract(Image.new('L',shadow.size,230),shadow);g=ImageChops.subtract(r,flush);b=ImageChops.subtract(g,detail,1,8);Image.merge('RGB',(r,g,b)).save(R/'Dick.png')
+
 # Solid / generic FBX: independent display cache. Not an input to the skin shader.
 from math import floor
 lut=pr['ramps'][0];signal=ImageOps.invert(Image.open(R/'Shadow.png').getchannel('R'));base=Image.merge('RGB',tuple(signal.point([rgb[k] for rgb in lut]) for k in range(3)));ink=Image.open(R/'Accents.png')
@@ -43,9 +55,9 @@ for y in range(4096):
   if not w:continue
   dst[x,y]=v[:3] if w==1 else tuple(round(255*srgb(table[a]*(1-w)+table[b]*w)) for a,b in zip(dst[x,y],v))
 from PIL import ImageMath
-# Static export and native Workbench preview sequence (not used by the shader).
-folder=R/'Solid';folder.mkdir(exist_ok=True);base.save(folder/'Preview001.png');area=(1225,354,2912,1722);source=signal.crop(area);target=ImageOps.invert(Image.open(R/'Flat.png').getchannel('R').crop(area));alpha=ink.getchannel('A').crop(area);rgb=ink.convert('RGB').crop(area)
-for step in range(1,11):
+# Static export and fallback (not used by the shader).
+folder=R/'Solid';folder.mkdir(exist_ok=True);area=(1225,354,2912,1722);source=signal.crop(area);target=ImageOps.invert(Image.open(R/'Flat.png').getchannel('R').crop(area));alpha=ink.getchannel('A').crop(area);rgb=ink.convert('RGB').crop(area)
+for step in [10]:
  level=ImageMath.lambda_eval(lambda a: ((a['a']*(10-step)+a['b']*step+5)/10),a=source.convert('I'),b=target.convert('I')).convert('L');patch=Image.merge('RGB',tuple(level.point([rgb0[k] for rgb0 in lut]) for k in range(3)));obj=patch.load();rowalpha=alpha.load();pic=rgb.load();box=alpha.getbbox()
  if box:
   for y in range(box[1],box[3]):
