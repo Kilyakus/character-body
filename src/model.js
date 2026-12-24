@@ -1,124 +1,65 @@
-/**
- * Anime Base 3.0 model loader — FBX → Three.js skinned mesh.
- *
- * Host passes its own Three.js build; this module never imports Three.js
- * directly.
- *
- * Variants (FBX files live next to this package in reference/models/):
- *   anime-base-short.fbx / anime-base-tall.fbx
- *   anime-base-short-flat-chest.fbx / anime-base-tall-flat-chest.fbx
- */
+import { BODY_ASSETS as assets } from './assets.js';
+import { buildBodyBindings } from './bindings.js';
 
-const VARIANT_FILES = {
-  'short-standard': 'anime-base-short.fbx',
-  'short-flat': 'anime-base-short-flat-chest.fbx',
-  'tall-standard': 'anime-base-tall.fbx',
-  'tall-flat': 'anime-base-tall-flat-chest.fbx',
-};
-
-/**
- * Create a model builder bound to a specific Three.js build.
- * @param {object} THREE host's three.js build
- * @returns {(options) => Promise<{group, mesh, armature, skeleton, bones, variant}>}
- */
-export function createAnimeBase3ModelBuilder(THREE) {
-  if (!THREE || typeof THREE.FBXLoader !== 'function' && !THREE.LoaderUtils) {
-    // Allow hosts that bundle FBXLoader separately; check at call time too.
-  }
-
-  /**
-   * Build the AB3 body for a variant.
-   * @param {object} [options]
-   * @param {string} [options.variant='tall-standard']
-   * @param {object} [options.palette] material palette
-   * @param {string} [options.basePath='/assets/models/animebase3/'] URL prefix for FBX
-   * @returns {Promise<{group, mesh, armature, skeleton, bones, variant}>}
-   */
-  return async function buildModel({
-    variant = 'tall-standard',
-    palette = null,
-    basePath = '/assets/models/animebase3/',
-  } = {}) {
-    const file = VARIANT_FILES[variant];
-    if (!file) {
-      throw new Error(`Unknown AnimeBase 3.0 variant: ${variant}`);
+export function createBodyModelBuilder(THREE, FBXLoader) {
+  if (!THREE?.LoadingManager || typeof FBXLoader !== 'function') throw new TypeError('character-body: provide THREE and FBXLoader');
+  return async function build({baseURL = new URL('../reference/models/body/',import.meta.url),
+      fetchAsset = globalThis.fetch, signal, bytes, scale = 0.01} = {}) {
+    const base = new URL(baseURL,import.meta.url);
+    if (!base.pathname.endsWith('/')) throw Error('baseURL must end in /');
+    if (!(Number.isFinite(scale) && scale>0)) throw Error('Invalid scale');
+    signal?.throwIfAborted();
+    if (!bytes) {
+      const response = await fetchAsset(new URL(assets.model,base).href,{signal});
+      if (!response.ok) throw Error(`character-body: FBX HTTP ${response.status}`);
+      bytes = await response.arrayBuffer();
     }
-
-    const url = basePath + file;
-
-    // Lazy import of FBXLoader so the module stays engine-agnostic until used.
-    let FBXLoader;
-    try {
-      // eslint-disable-next-line no-undef
-      const mod = await import('three/examples/jsm/loaders/FBXLoader.js');
-      FBXLoader = mod.FBXLoader;
-    } catch (error) {
-      throw new Error(
-        `Anime Base 3.0: FBXLoader not available in the host's three.js build (${error.message})`,
-      );
-    }
-
-    const loader = new FBXLoader();
-    loader.setCrossOrigin('anonymous');
-
-    const scene = await new Promise((resolve, reject) => {
-      loader.load(url, resolve, undefined, reject);
+    if (ArrayBuffer.isView(bytes)) bytes = bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+    if (!(bytes instanceof ArrayBuffer) || new TextDecoder().decode(bytes.slice(0,18)) !== 'Kaydara FBX Binary') throw Error('character-body: expected binary FBX, check URL or Git LFS');
+    signal?.throwIfAborted();
+    const manager = new THREE.LoadingManager();
+    let started=false, finish, group, disposed=false;
+    const errors=[], ready = new Promise(resolve => { finish=resolve; });
+    manager.onStart=()=>{started=true;}; manager.onLoad=finish; manager.onError=url=>errors.push(url);
+    manager.setURLModifier(url=>{
+      const name=decodeURIComponent(url.split(/[\\/]/).pop());
+      const path=assets.textures.find(t=>t.endsWith('/'+name));
+      if (!path) throw Error(`character-body: unexpected texture ${name}`);
+      return new URL(path,base).href;
     });
-
-    let mesh = null;
-    scene.traverse((node) => {
-      if (node.isSkinnedMesh && !mesh) mesh = node;
-    });
-
-    if (!mesh) {
-      throw new Error(`No skinned mesh found in AnimeBase 3.0 FBX: ${file}`);
-    }
-
-    const skeleton = mesh.skeleton;
-    const bones = {};
-    skeleton.bones.forEach((bone) => {
-      bones[bone.name] = bone;
-    });
-
-    // Capture rest matrices for the rig module.
-    const restMatrices = {};
-    skeleton.bones.forEach((bone) => {
-      const m = new THREE.Matrix4().copy(bone.matrixWorld);
-      restMatrices[bone.name] = m.elements.slice();
-    });
-    // eslint-disable-next-line no-undef
-    // setAnimeBaseRestMatrices is imported at module top; call it here:
-    // (kept inline to avoid circular import in this sketch)
-    window.__AB3_REST_MATRICES__ = restMatrices;
-
-    // Apply palette materials if provided.
-    if (palette) {
-      const materials = resolveMaterialPalette(palette);
-      mesh.traverse((node) => {
+    function dispose() {
+      if (disposed) return;
+      disposed=true;
+      const resources=new Set();
+      group?.removeFromParent();
+      group?.traverse(node=>{
         if (!node.isMesh) return;
-        const name = (node.material?.name ?? '').toLowerCase();
-        if (name.includes('head') || name.includes('face')) {
-          node.material = materials.skin ?? node.material;
-        } else if (name.includes('body') || name.includes('torso')) {
-          node.material = materials.body ?? node.material;
-        } else if (name.includes('eye')) {
-          node.material = materials.eyes ?? node.material;
+        resources.add(node.geometry); resources.add(node.skeleton);
+        for (const mat of [node.material].flat()) {
+          resources.add(mat);
+          for (const val of Object.values(mat??{})) if (val?.isTexture) resources.add(val);
         }
       });
+      for (const resource of resources) resource?.dispose?.();
     }
-
-    const group = new THREE.Group();
-    group.add(mesh);
-    group.name = `AnimeBase3_${variant}`;
-    group.userData.variant = variant;
-
-    return {
-      group,
-      mesh,
-      armature: mesh,
-      skeleton,
-      bones,
-      variant,
-    };
+    try {
+      group=new FBXLoader(manager).parse(bytes,'');
+      if (started) await ready;
+      signal?.throwIfAborted();
+      if (errors.length) throw Error('character-body: textures failed: '+errors.join(', '));
+      const mesh=group.getObjectByName('Body');
+      if (!mesh?.isSkinnedMesh) throw Error('character-body: expected skinned Body');
+      const skeleton=mesh.skeleton, {bindings,missingIds}=buildBodyBindings(skeleton);
+      if (missingIds.length) throw Error('character-body: missing bones '+missingIds.join(', '));
+      group.scale.multiplyScalar(scale);
+      group.name='character-body';
+      for (const name of ['Dick','Lock','Lock_Semicircle','Lock_Flat']) {
+        const node=group.getObjectByName(name);
+        if (node?.isMesh) node.visible=false;
+      }
+      group.updateMatrixWorld(true);
+      return {group,mesh,skeleton,bones:skeleton.bones,bindings,head:bindings.head.bone,
+        armature: skeleton.bones.find(b=>!b.parent?.isBone)?.parent,dispose};
+    } catch (err) { dispose(); throw err; }
   };
 }

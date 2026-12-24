@@ -1,119 +1,66 @@
-/**
- * Anime Base 3.0 bindings — semantic node → bone and bone → body part.
- *
- * 21 semantic nodes mapped to AB3 bone names.
- */
-
-// Semantic node IDs.
-export const ANIMEBASE3_NODE_IDS = [
-  'root', 'hips', 'spine', 'chest', 'neck', 'head',
-  'lShoulder', 'lUpperArm', 'lLowerArm', 'lHand',
-  'rShoulder', 'rUpperArm', 'rLowerArm', 'rHand',
-  'lUpperLeg', 'lLowerLeg', 'lFoot',
-  'rUpperLeg', 'rLowerLeg', 'rFoot',
-];
-
-// Semantic node → AB3 bone name.
-export const ANIMEBASE3_BONE_MAP = Object.freeze({
-  root: 'Hips',
-  hips: 'Hips',
-  spine: 'Spine',
-  chest: 'Spine1',
-  neck: 'Neck',
-  head: 'Head',
-  lShoulder: 'L_Clavicle',
-  lUpperArm: 'L_UpperArm',
-  lLowerArm: 'L_LowerArm',
-  lHand: 'L_Hand',
-  rShoulder: 'R_Clavicle',
-  rUpperArm: 'R_UpperArm',
-  rLowerArm: 'R_LowerArm',
-  rHand: 'R_Hand',
-  lUpperLeg: 'L_UpperLeg',
-  lLowerLeg: 'L_LowerLeg',
-  lFoot: 'L_Foot',
-  rUpperLeg: 'R_UpperLeg',
-  rLowerLeg: 'R_LowerLeg',
-  rFoot: 'R_Foot',
+export const BODY_BONE_MAP = Object.freeze({
+  "root": "Hips",
+  "hips": "Hips",
+  "spine": "Spine",
+  "chest": "Chest",
+  "neck": "Neck",
+  "head": "Head",
+  "lShoulder": "Shoulder_L",
+  "lUpperArm": "Upper_arm_L",
+  "lLowerArm": "Lower_arm_L",
+  "lHand": "Hand_L",
+  "lUpperLeg": "Upper_leg_L",
+  "lLowerLeg": "lower_leg_L",
+  "lFoot": "Foot_L",
+  "rShoulder": "Shoulder_R",
+  "rUpperArm": "Upper_arm_R",
+  "rLowerArm": "Lower_arm_R",
+  "rHand": "Hand_R",
+  "rUpperLeg": "Upper_leg_R",
+  "rLowerLeg": "lower_leg_R",
+  "rFoot": "Foot_R"
 });
-
-// Bone → body part (for damage / grab / heat-map layers).
-export const ANIMEBASE3_BODY_PARTS = [
-  'head', 'chest', 'spine', 'hips',
-  'lShoulder', 'lArm', 'lHand',
-  'rShoulder', 'rArm', 'rHand',
-  'lLeg', 'lFoot',
-  'rLeg', 'rFoot',
-];
-
-// Bone → part mapping (bone name → part id).
-export const ANIMEBASE3_BONE_PARTS = Object.freeze({
-  Head: 'head',
-  Neck: 'chest',
-  Spine1: 'chest',
-  Spine: 'spine',
-  Hips: 'hips',
-  L_Clavicle: 'lShoulder',
-  L_UpperArm: 'lArm',
-  L_LowerArm: 'lArm',
-  L_Hand: 'lHand',
-  R_Clavicle: 'rShoulder',
-  R_UpperArm: 'rArm',
-  R_LowerArm: 'rArm',
-  R_Hand: 'rHand',
-  L_UpperLeg: 'lLeg',
-  L_LowerLeg: 'lLeg',
-  L_Foot: 'lFoot',
-  R_UpperLeg: 'rLeg',
-  R_LowerLeg: 'rLeg',
-  R_Foot: 'rFoot',
-  Breast_L: 'chest',
-  Breast_R: 'chest',
-  ButtBone_L: 'hips',
-  ButtBone_R: 'hips',
+export const BODY_BONE_PARTS = Object.freeze({
+  "Hips": "hips",
+  "Spine": "spine",
+  "Chest": "chest",
+  "Neck": "chest",
+  "Head": "head",
+  "Shoulder_L": "lShoulder",
+  "Upper_arm_L": "lArm",
+  "Lower_arm_L": "lArm",
+  "Hand_L": "lHand",
+  "Upper_leg_L": "lLeg",
+  "lower_leg_L": "lLeg",
+  "Foot_L": "lFoot",
+  "Shoulder_R": "rShoulder",
+  "Upper_arm_R": "rArm",
+  "Lower_arm_R": "rArm",
+  "Hand_R": "rHand",
+  "Upper_leg_R": "rLeg",
+  "lower_leg_R": "rLeg",
+  "Foot_R": "rFoot",
+  "Breast_L": "chest",
+  "Breast_R": "chest",
+  "Butt_L": "hips",
+  "Butt_R": "hips"
 });
-
-/**
- * Find a bone object by name in a skeleton's bones.
- * @param {THREE.Skeleton} skeleton
- * @param {string} boneName
- * @returns {THREE.Bone|null}
- */
-export function findAnimeBaseBone(skeleton, boneName) {
-  if (!skeleton || !Array.isArray(skeleton.bones)) return null;
-  return skeleton.bones.find((b) => b.name === boneName) ?? null;
+export function findBodyBone(skeleton, name) {
+  return skeleton?.bones?.find(b => b.name === name) ?? null;
 }
-
-/**
- * Build semantic-node → bone bindings for a built skeleton.
- * @param {object} options
- * @param {THREE.Skeleton} options.skeleton
- * @param {object} [options.THREE] host's three.js build (unused here, kept for API parity)
- * @returns {{[nodeId: string]: { bone: THREE.Bone|null, boneName: string }}}
- */
-export function buildAnimeBase3Bindings({ skeleton, THREE = null } = {}) {
-  const bindings = {};
-  let missing = 0;
-  for (const [nodeId, boneName] of Object.entries(ANIMEBASE3_BONE_MAP)) {
-    const bone = findAnimeBaseBone(skeleton, boneName);
-    if (!bone) missing += 1;
-    bindings[nodeId] = { bone, boneName };
+export function buildBodyBindings(input) {
+  const skeleton = input?.skeleton ?? input;
+  const bindings = {}, missingIds = [];
+  for (const [key,boneName] of Object.entries(BODY_BONE_MAP)) {
+    const bone = findBodyBone(skeleton,boneName);
+    bindings[key] = {bone,boneName};
+    if (!bone) missingIds.push(key);
   }
-  return { bindings, missing };
+  return {bindings, missingIds, missing: missingIds.length};
 }
-
-/**
- * Body part a bone belongs to (climbs the bone-name hierarchy if needed).
- * @param {THREE.Bone|null} bone
- * @param {object} [options]
- * @returns {string|null} part id or null
- */
-export function animeBasePartForBone(bone, options = {}) {
-  if (!bone || !bone.name) return null;
-  const direct = ANIMEBASE3_BONE_PARTS[bone.name];
-  if (direct) return direct;
-  // Try stripping numeric suffixes (e.g. Breast_L001 → Breast_L).
-  const base = bone.name.replace(/\d+$/, '');
-  if (ANIMEBASE3_BONE_PARTS[base]) return ANIMEBASE3_BONE_PARTS[base];
+export function BodyPartForBone(bone) {
+  for (let node=bone; node; node=node.parent) {
+    if (Object.hasOwn(BODY_BONE_PARTS,node.name)) return BODY_BONE_PARTS[node.name];
+  }
   return null;
 }
