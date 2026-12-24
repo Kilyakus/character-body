@@ -1,0 +1,8 @@
+{
+  "version": "0.94",
+  "sha256": {
+    "reference/models/body/Blender/Body.blend": "71e24128a4167a78a3e7455609e8f1b22cc8669fd77ba9d969f0582428a76dcb",
+    "reference/models/body/FBX/Body.fbx": "b3deaf1c3d1d12bd6b8db6b4d9fa45b5356da9e1961c6223534367fd602c00b8",
+    "Body-Studio.html": "aca1447eb19b5d78a8818be51f478ffaad09f3dc819e4969e60d0d135e21ccf5"
+  }
+}

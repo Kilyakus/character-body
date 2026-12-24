@@ -1,6 +1,6 @@
 {
   "name": "character-body",
-  "version": "1.0.0",
+  "version": "0.94.0",
   "description": "Standalone anime-body plugin",
   "main": "src/index.js",
   "type": "module",
@@ -14,14 +14,19 @@
   },
   "files": [
     "src/",
-    "reference/"
+    "reference/",
+    "model-release.json",
+    "scripts/",
+    "Body-Studio.html"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Kilyakus/character-body.git"
   },
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "check:model": "python scripts/surfaceRig/check_release.py",
+    "sync:model": "python scripts/surfaceRig/rebuild.py"
   },
   "peerDependencies": {
     "three": ">=0.180.0 <1"
@@ -33,5 +38,6 @@
   },
   "engines": {
     "node": ">=20.19.0"
-  }
+  },
+  "modelVersion": "0.94"
 }
