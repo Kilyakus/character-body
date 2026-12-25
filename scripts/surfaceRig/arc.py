@@ -1,0 +1,12 @@
+"""Spread ventral rotation along the proximal section without changing total angle."""
+from pathlib import Path
+import bpy,sys,runpy,json
+p=Path(sys.argv[-1]).resolve();bpy.ops.wm.open_mainfile(filepath=str(p),use_scripts=False);b=bpy.data.objects['Body'];o=bpy.data.objects['Dick'];s=json.loads(b['PhysicsSchema']);d=json.loads(b['BodySchema']);cfg=s['grab']['module'];cfg['ventralArc']={'step':.065,'weights':[.14,.2,.21,.19,.14,.08,.04]};assert len(cfg['patchFaces'])==236 and 'invertAngle' in cfg and d['linkedMorphs']['Напряжение']=='Крайняя плоть'
+t=o.modifiers['Kinetica · Grab'].node_group;Graph=runpy.run_path(str(Path(__file__).with_name('grab.py')))['Graph']
+if not t.nodes.get('Hinge · Arc 1'):
+ g=Graph(t);L=g.link;g.row=118;rot=t.nodes['Vector Rotate.004'];src=lambda name:rot.inputs[name].links[0].from_socket
+ axis=src('Axis');pivot=src('Center');point=src('Vector');angle=src('Angle');tip=t.nodes['Sample Index.002'].outputs['Value'];assert t.nodes['Sample Index.002'].inputs['Index'].default_value==d['grab76'][4]['tip'];arm=g.vec('SUBTRACT',tip,pivot,0,1);relative=g.vec('SUBTRACT',t.nodes['Position'].outputs[0],pivot,0,2);u=g.op('DIVIDE',g.vec('DOT_PRODUCT',relative,arm,1,1),g.vec('DOT_PRODUCT',arm,arm,1,2),2,2);sep=g.node('ShaderNodeSeparateXYZ',2,0);L(g.vec('NORMALIZE',axis,None,1,0),sep.inputs[0]);gain=g.op('MAXIMUM',0.,g.op('MULTIPLY',-1.,sep.outputs[0],3,0),4,0);gain=g.op('MULTIPLY',gain,gain,5,0);arc=cfg['ventralArc'];fraction=arc['weights'];part=g.op('MULTIPLY',gain,angle,6,0)
+ for i in range(len(fraction)-1,0,-1):
+  g.row=118+(6-i)*4;f=i*arc['step'];ramp=g.node('ShaderNodeMapRange',7,1);ramp.interpolation_type='SMOOTHERSTEP';ramp.inputs['From Min'].default_value=f-.065;ramp.inputs['From Max'].default_value=f+.065;L(u,ramp.inputs[0]);center=g.vec('ADD',pivot,g.vec('SCALE',arm,f,7,3),8,3);a=g.node('ShaderNodeVectorRotate',10,1);a.name='Hinge · Arc '+str(i);a.rotation_type='AXIS_ANGLE';L(point,a.inputs['Vector']);L(axis,a.inputs['Axis']);L(center,a.inputs['Center']);L(g.op('MULTIPLY',part,g.op('MULTIPLY',ramp.outputs[0],fraction[i],8,1),9,1),a.inputs['Angle']);point=a.outputs[0]
+ L(point,rot.inputs['Vector']);L(g.op('SUBTRACT',angle,g.op('MULTIPLY',part,1-fraction[0],11,0),12,0),rot.inputs['Angle']);assert all(l.is_valid for l in t.links)
+d['physics']['grab']=s['grab'];b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'));b['PhysicsSchema']=json.dumps(s,separators=(',',':'));bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(p))

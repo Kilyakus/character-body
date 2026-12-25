@@ -162,6 +162,7 @@ def install(meta=None):
  runpy.run_path(str(Path(__file__).with_name("seam_material.py")))["apply"]()
  b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'));b['SurfaceRigVersion']=1
  runpy.run_path(str(Path(__file__).with_name('gravity.py')))['install']()
+ runpy.run_path(str(Path(__file__).with_name("kinetica.py")))["install"]()
  bpy.context.view_layer.update()
 if __name__=='__main__':
  import sys,gc,ctypes

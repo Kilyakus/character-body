@@ -25,3 +25,6 @@ for s in mod.node_group.interface.items_tree:
   g=b.vertex_groups['Pin.'+s.name].index;ids=[v.index for v in b.data.vertices if any(w.group==g for w in v.groups)];assert dr[ids].max()<1e-6
  sock.value=(0,0,0)
 assert np.max(abs(points()-base))<1e-6
+
+assert o.modifiers[0].node_group.nodes['Kinetica · Angle'].type=='SIMULATION_OUTPUT'
+assert json.loads(b['PhysicsSchema'])['tiltResponse']==d['physics']['tiltResponse']
