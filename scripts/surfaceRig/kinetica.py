@@ -20,6 +20,9 @@ def install():
  runpy.run_path(str(Path(__file__).with_name('proportion.py')))['install'](b,d)
  runpy.run_path(str(Path(__file__).with_name('sag.py')))['install'](b,spec)
  runpy.run_path(str(Path(__file__).with_name('pull.py')))['install'](b,spec)
+ runpy.run_path(str(Path(__file__).with_name('contact_probe.py')))['install'](b,spec)
+ runpy.run_path(str(Path(__file__).with_name('limbs.py')))['install'](b,spec)
+ runpy.run_path(str(Path(__file__).with_name('hand_ik.py')))['install'](b,spec)
  for j,key in enumerate(['Breast.L','Breast.R']):
   if 'grip' in d['grab76'][j]:spec['grab']['channels'][key].update({k:d['grab76'][j][k] for k in ('grip','follow','whole')})
  b['PhysicsSchema']=json.dumps(spec,separators=(',',':'));d['physics']=dict(spec,chains=[{k:v for k,v in spec['chains'][0].items() if k!='weights'}]);b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'))

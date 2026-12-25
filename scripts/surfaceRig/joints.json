@@ -1,0 +1,78 @@
+{
+  "knee": {
+    "kind": "hinge",
+    "flex": 160,
+    "ext": 0,
+    "twist": 10
+  },
+  "ankle": {
+    "kind": "foot",
+    "min": 40,
+    "max": 115,
+    "lateral": 45,
+    "cone": 45,
+    "twist": 22,
+    "relative": {
+      "dorsi": 20,
+      "plantar": 50
+    }
+  },
+  "toe": {
+    "kind": "cone",
+    "cone": 45
+  },
+  "hip": {
+    "kind": "cone",
+    "cone": 125,
+    "twist": 30
+  },
+  "elbow": {
+    "kind": "hinge",
+    "flex": 150,
+    "ext": 8,
+    "twist": 10
+  },
+  "wrist": {
+    "kind": "range",
+    "min": 100,
+    "max": 180,
+    "cone": 70
+  },
+  "hand": {
+    "kind": "cone",
+    "cone": 55
+  },
+  "shoulder": {
+    "kind": "cone",
+    "cone": 165,
+    "twist": 50
+  },
+  "waist": {
+    "kind": "cone",
+    "cone": 45
+  },
+  "chest": {
+    "kind": "cone",
+    "cone": 32
+  },
+  "neck": {
+    "kind": "cone",
+    "cone": 65
+  },
+  "head": {
+    "kind": "cone",
+    "cone": 40
+  },
+  "root": {
+    "kind": "cone",
+    "cone": 45
+  },
+  "clavicle": {
+    "kind": "cone",
+    "cone": 35
+  },
+  "default": {
+    "kind": "cone",
+    "cone": 45
+  }
+}
