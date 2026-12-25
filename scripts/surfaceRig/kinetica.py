@@ -7,6 +7,7 @@ def install():
  spec['grab']=runpy.run_path(str(Path(__file__).with_name('grab.py')))['install'](b,bpy.data.objects['Dick'])
  # Preserve the module bindings imported from Body while rebuilding head controls.
  previous=d.get('physics',{}).get('grab',{})
+ if d.get("physics",{}).get("regions"):spec["regions"]=d["physics"]["regions"]
  for key in ('handW','fold','patchFaces','passive','ventralLimit','invertAngle','hingeRate','shakeGain','linkRig','response'):
   if key in previous.get('module',{}):spec['grab']['module'][key]=previous['module'][key]
  for ch in d['grab76']:
@@ -18,6 +19,9 @@ def install():
  runpy.run_path(str(Path(__file__).with_name('guard.py')))['install'](b,d,spec)
  runpy.run_path(str(Path(__file__).with_name('proportion.py')))['install'](b,d)
  runpy.run_path(str(Path(__file__).with_name('sag.py')))['install'](b,spec)
+ runpy.run_path(str(Path(__file__).with_name('pull.py')))['install'](b,spec)
+ for j,key in enumerate(['Breast.L','Breast.R']):
+  if 'grip' in d['grab76'][j]:spec['grab']['channels'][key].update({k:d['grab76'][j][k] for k in ('grip','follow','whole')})
  b['PhysicsSchema']=json.dumps(spec,separators=(',',':'));d['physics']=dict(spec,chains=[{k:v for k,v in spec['chains'][0].items() if k!='weights'}]);b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'))
  install_response(bpy.data.objects['Dick'].modifiers[0].node_group,spec['tiltResponse'],g['tip'])
  install_contact(b,bpy.data.objects['Dick'],spec['chains'][0])

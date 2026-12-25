@@ -1,6 +1,6 @@
 {
   "name": "character-body",
-  "version": "1.27.0",
+  "version": "1.32.0",
   "description": "Standalone anime-body plugin",
   "main": "src/index.js",
   "type": "module",
@@ -43,5 +43,5 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "modelVersion": "1.27"
+  "modelVersion": "1.32"
 }
