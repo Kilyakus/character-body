@@ -16,4 +16,4 @@ const server=createServer((req,res)=>{
   createReadStream(file).on('error',()=>res.destroy()).pipe(res);
  }catch{res.writeHead(404);res.end('Not found')}
 });
-server.listen(Number(process.env.PORT||8081),'127.0.0.1',()=>console.log(`${kind} Studio: http://127.0.0.1:${server.address().port}/`));
+server.listen(Number(process.env.PORT||8081),process.env.HOST||'127.0.0.1',()=>console.log(`${kind} Studio: http://127.0.0.1:${server.address().port}/`));

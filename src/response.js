@@ -714,7 +714,7 @@ export function armEditor(canvas,cam,rotate,unroll,refresh,overModel){
   if(rig?.capsules&&offsets!==accepted){const result=constrainPose(p,rig,accepted,offsets,pose.map((q,i)=>targets[i]?q:null),shellCache);contactName=result.hit;accepted=offsets=result.offsets}
   const direct=offsets.Upper_arm_L||offsets.Upper_arm_R;
   if(direct&&topology!==tri){guard=armBarrier(data,tri);topology=tri}
-  frame=rig?springPose(p,rig,offsets,direct?{barrier:guard,values,arms:data.physics.contact.handIK}:null):{points:{},lines:[]};
+  frame=rig?springPose(p,foldRig(p,rig,offsets),offsets,direct?{barrier:guard,values,arms:data.physics.contact.handIK}:null):{points:{},lines:[]};
   const arms=data.physics.contact.handIK.map(arm=>({...arm,chestFrame:frame.nodes?.Chest?.frame,correctives:rig?.correctives,localFrame:frame.nodes?.['Shoulder_'+arm.side]?.frame,directShoulder:!!offsets['Upper_arm_'+arm.side]}));
   const parentStamp=JSON.stringify([offsets.Spine,offsets.Chest,offsets.Shoulder_L,offsets.Shoulder_R,offsets.Upper_arm_L,offsets.Upper_arm_R]);
   const changed=arms.map((arm,i)=>{if(states[i].parentStamp!==parentStamp)states[i]={parentStamp};return states[i].requested!==targets[i]||states[i].bend!==angles[i][0]||states[i].roll!==angles[i][1]});
@@ -882,4 +882,35 @@ export function seatResponse(regions,contact){
   }
  }
  return {zones,apply,reset}
+}
+
+const poseProfiles=new WeakMap();
+const rampFold=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Angular skinning at the inner hip pulls the lower abdomen into the
+// rotation arc. Separate the two skin banks before resolving contact.
+// Do not edit source weights or any skeletal transforms.
+export function foldRig(p,rig,offsets){
+ const cfg=rig.anatomy?.fold;if(!cfg)return rig;
+ const ramp=(x,p)=>rampFold((x-p[0])/p[1]);
+ if(!offsets.Upper_leg_L&&!offsets.Upper_leg_R&&!offsets.lower_leg_L&&!offsets.lower_leg_R)return rig;
+ let light=poseProfiles.get(rig);
+ if(!light){light={...rig,correctives:null,rows:rig.rows.map(r=>({...r,skin:[]}))};poseProfiles.set(rig,light)}
+ const {nodes}=springPose(p,light,offsets);
+ let changed=false;
+ const rows=rig.rows.map(row=>{
+  if(!row.name.startsWith('Upper_leg_'))return row;
+  const {a,b}=nodes[row.name],len=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+  const bend=ramp((b[2]-a[2])/len,cfg.bend)*ramp((a[1]-b[1])/len,cfg.forward);
+  const spread=ramp(Math.abs(b[0]-a[0])/len,cfg.spread);
+  if(!bend||!spread)return row;
+  const skin=row.skin.slice(),[max,atten,start,width]=cfg.strength;changed=true;
+  for(let k=0;k<skin.length;k+=2){
+   const i=3*skin[k],w=skin[k+1];if(w<=0||w>=1)continue;
+   const front=ramp((a[1]-p[i+1])/len,cfg.front),local=1-ramp(Math.abs(p[i+2]-a[2])/len,cfg.local);
+   const gain=bend*front*local*(max-atten*rampFold((w-start)/width))*spread;
+   skin[k+1]=w+gain*(ramp(w,cfg.curve)-w);
+  }
+  return {...row,skin};
+ });
+ return changed?{...rig,rows}:rig;
 }

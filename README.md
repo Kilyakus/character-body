@@ -72,3 +72,5 @@ Corrective.Upper_arm_L/R и Corrective.Upper_leg_L/R — автоматичес�
 
 ### Мягкая опора · Kinetica · Seat
 Blender: Body → модификаторы → Kinetica · Seat → Enabled, Seat Z (локальная Z горизонтальной плоскости), Load 0…1. Включать для сидячей позы. Поле Kinetica.SeatPressure — величина сжатия в метрах. Проверка: python scripts/surfaceRig/verify_seat.py путь_к_blend. FBX несёт схему contact.seat, а не исполняемый граф. Программный отклик seatResponse использует маски Glute и Thigh.
+
+Коррекции бёдер, контактные узлы, экспорт: [NATIVE.md](docs/NATIVE.md).
