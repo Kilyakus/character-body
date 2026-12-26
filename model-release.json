@@ -1,8 +1,8 @@
 {
-  "version": "1.44",
+  "version": "1.50",
   "sha256": {
-    "reference/models/body/Blender/Body.blend": "e7dd28bd80e8c6889b42837d16cbacd6e9070d6d3486a1b73e2a5c6a6343125b",
-    "reference/models/body/FBX/Body.fbx": "c680fc2dfbc3d1cfbcb50390f452ce114403ae245e17f18e889f7da16de556fd",
-    "Body-Studio.html": "e18564fd768021157260d2da790f584b3465a7fa6eef9f09f8b43eb3a338019f"
+    "reference/models/body/Blender/Body.blend": "95ab4224a9af401ec40f5d12d6c51730bf9bc293348ae65654a27b59a1c5125d",
+    "reference/models/body/FBX/Body.fbx": "aeddb375cf6f225c1db0bec5c059356bf4762175f015127b12732a172379ac49",
+    "Body-Studio.html": "78db80cab9fb3da7e6d430fa56446f41dbdd9ade94d6402abcf8b9a36d991142"
   }
 }

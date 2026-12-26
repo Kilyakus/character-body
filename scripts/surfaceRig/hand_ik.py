@@ -37,6 +37,33 @@ def install(b,s):
   for i in active:
    for g,w in zip(ids3,weights[i]):b.vertex_groups[g].add([i],w,'REPLACE')
   b['NeckBlend128']=len(active)
+ # Smooth only mixed deform weights, keeping unrelated facial, soft and
+ # accessory groups intact. Short edges have higher conductance.
+ if not b.get('JointBlend129'):
+  total129=0;verts=b.data.vertices;adj=[[] for v in verts]
+  for e in b.data.edges:
+   i,j=e.vertices;w=1/max(.0005,(verts[i].co-verts[j].co).length)**1.6;adj[i].append((j,w));adj[j].append((i,w))
+  for names129,steps in [(['Hips','Upper_leg_L','Upper_leg_R','Hip_socket_L','Hip_socket_R'],65),(['Hips','Spine','Chest'],6)]+[([n+'_'+side if n!='Chest' else n for n in names0],npass) for side in 'LR' for names0,npass in [(['Chest','Shoulder','Upper_arm','Upper_arm_Twist'],16),(['Upper_arm','Upper_arm_Twist','Lower_arm','Lower_arm_Twist'],7),(['Lower_arm','Lower_arm_Twist','Hand'],12)]]:
+   gs=[b.vertex_groups[n] for n in names129];ids129=[g.index for g in gs];val={};mass={};mix=set()
+   for v in verts:
+    raw={x.group:x.weight for x in v.groups};a=[raw.get(k,0.) for k in ids129];m=sum(a)
+    if m<.15:continue
+    i=v.index;mass[i]=m;val[i]=[x/m for x in a]
+    if max(a)<.998*m:mix.add(i)
+   region=mix|{j for i in mix for j,w in adj[i] if j in val}
+   if steps>=12:region|={j for i in region for j,w in adj[i] if j in val}
+   links={i:[(j,w) for j,w in adj[i] if j in val] for i in region};orig=val.copy()
+   for _ in range(steps):
+    updates={}
+    for i,near in links.items():
+     if not near:continue
+     den=sum(w for j,w in near);updates[i]=[.005*orig[i][k]+.295*val[i][k]+.70*sum(w*val[j][k] for j,w in near)/den for k in range(len(gs))]
+    val.update(updates)
+   for i in region:
+    for g,x in zip(gs,val[i]):
+     if x>1e-6 or any(q.group==g.index for q in verts[i].groups):g.add([i],min(1.,x*mass[i]),'REPLACE')
+   total129+=len(region)
+  b['JointBlend129']=total129
  # Blender normalizes all deform influences before applying the armature.
  deform={g.index for g in b.vertex_groups if g.name in r.data.bones and r.data.bones[g.name].use_deform}
  sums=[sum(a.weight for a in v.groups if a.group in deform) for v in b.data.vertices]
@@ -77,11 +104,11 @@ def install(b,s):
   cells={};probes=[]
   for i in ids:
    v=b.data.vertices[i].co
-   if abs(v.x)<.35:continue
-   width=.013 if abs(v.x)>.51 else .022;cell=tuple(round(x/width) for x in v)
+   if abs(v.x)<.158:continue
+   width=.013 if abs(v.x)>.51 else (.016 if abs(v.x)<.35 else .022);cell=tuple(round(x/width) for x in v)
    if cell not in cells:cells[cell]=i
   probes=list(cells.values())
-  arms.append(dict(side=side,probes=probes,skin=skin,palm=palm,limits=limits,anchors=[ring(v) for v in [upper.head,lower.head,lower.tail,hand.tail]],bones=[upper.name,lower.name,hand.name]))
+  arms.append(dict(side=side,probes=probes,upperProbes=[i for i in probes if abs(b.data.vertices[i].co.x)<.35],skin=skin,palm=palm,limits=limits,anchors=[ring(v) for v in [upper.head,lower.head,lower.tail,hand.tail]],bones=[upper.name,lower.name,hand.name]))
   for kind,label,limit,radius,mat in [('Cheek','Щека',.008,.023,(.62,.005,.36,24)),('Ear','Ухо',.012,.017,(.72,.006,.22,19))]:
    key=kind+'.'+side;g=b.vertex_groups.get('Grab.'+key)
    if not g:continue
@@ -122,6 +149,25 @@ def install(b,s):
    setattr(pose,'use_ik_limit_'+axis,True);setattr(pose,'ik_min_'+axis,radians(lo));setattr(pose,'ik_max_'+axis,radians(hi))
  for root in [r.pose.bones['Hips']]:root.lock_location=(True,)*3;root.lock_rotation=(True,)*3;root.lock_rotation_w=True;root.lock_rotations_4d=True
  cfg['springRig']=dict(limits=limitsRig,root='Hips',locked=True,rows=rows,count=len(b.data.vertices),hip=sample(tf@r.data.bones['Hips'].head_local))
+
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name('correctives.py')))['install'](b,cfg['springRig'],arms)
+ # Capsule radii from the central section of each deform bone, in mesh space.
+ import statistics
+ capsules={}
+ for side in 'LR':
+  for prefix in ['Upper_arm','Lower_arm','Hand','Upper_leg','lower_leg','Foot']:
+   name=prefix+'_'+side;bone=r.data.bones[name];a=tf@bone.head_local;d=tf@bone.tail_local-a;axis=d.normalized()
+   groups={g.index for g in b.vertex_groups if g.name==name or g.name==prefix+'_Twist_'+side}
+   radii=[]
+   for v in b.data.vertices:
+    if sum(g.weight for g in v.groups if g.group in groups)<.45:continue
+    x=v.co-a;along=x.dot(axis)
+    if .28*d.length<along<.72*d.length:radii.append((x-axis*along).length)
+   if not radii:raise ValueError(name)
+   capsules[name]=dict(radius=round(statistics.median(radii),5),length=round(d.length,5))
+ cfg['springRig']['capsules']=capsules
+ print('Capsules',capsules)
 
 if __name__=='__main__':
  p=Path(sys.argv[-1]).resolve();bpy.ops.wm.open_mainfile(filepath=str(p),use_scripts=False);b=bpy.data.objects['Body'];d=json.loads(b['BodySchema']);s=json.loads(b['PhysicsSchema']);install(b,s);d['physics']['contact']=s['contact'];b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'));b['PhysicsSchema']=json.dumps(s,separators=(',',':'));bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(p))

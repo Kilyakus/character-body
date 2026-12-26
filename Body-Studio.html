@@ -1,7 +1,7 @@
-<!doctype html><html lang=ru><head><meta name="model-sha256" content="c680fc2dfbc3d1cfbcb50390f452ce114403ae245e17f18e889f7da16de556fd"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Starlight · Body Studio 1.44</title><style>
+<!doctype html><html lang=ru><head><meta name="model-sha256" content="aeddb375cf6f225c1db0bec5c059356bf4762175f015127b12732a172379ac49"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Starlight · Body Studio 1.50</title><style>
 *{box-sizing:border-box} :root{color-scheme:dark;--base:#1c1319;--panel:#251b22;--line:#43333a;--muted:#baa1ac;--text:#faf2f6;--purple:#ff9fc8;--sub:#37272e}body{margin:0;background:var(--base);color:var(--text);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;height:100dvh;overflow:hidden;display:flex;flex-direction:column}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}button,input,select{font:inherit;color:inherit}button,select{border:0;cursor:pointer;background:none;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:34px;padding:0 11px;transition:.16s}button:disabled{opacity:.32;cursor:default}button:enabled:hover,select:hover{background:#ffffff13;color:white}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple)}header,.row,.tools,.badge,footer,.label,.bar,summary,nav,.space,.modes,.dock,.value{display:flex;align-items:center}.space,summary,.label,footer{justify-content:space-between}header{padding:0 24px;height:68px;border-bottom:1px solid var(--line);gap:12px;flex:none}.brand{font-size:20px;letter-spacing:-.8px;font-weight:650}.mark{width:36px;height:36px;stroke:none;fill:var(--purple)}.logo{gap:10px}.slash{color:#66515a;font-size:19px;margin:0 3px}.app{font-weight:500;font-size:16px;color:#e3d4db}.tag{font-size:11px;padding:3px 7px;background:#472c38;color:#ffb4d6;letter-spacing:.35px;border-radius:6px}.tools{margin-left:auto;gap:5px}.tools button{height:36px;font-weight:500}.square{padding:0;width:34px}.divider{height:20px;width:1px;background:#503f47;margin:0 8px}.save,.save:enabled:hover{background:var(--purple);color:#351926;font-weight:600!important;padding:0 15px}.save:enabled:hover{background:#ffbedc}.open{border:1px solid #54424a;margin-right:5px}.muted{color:var(--muted)}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(344px,29vw,410px);flex:1;min-height:0}#stage{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 49% 41%,#725965 0%,#513b47 47%,#32242d 100%)}#stage:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#ffdfed2b .8px,transparent .95px);background-size:22px 22px;mask-image:linear-gradient(90deg,#000,transparent 45%,transparent 55%,#000);pointer-events:none}#stage.light{background:radial-gradient(ellipse,#f5eff2,#c6a4b3)}#stage.black{background:#15161c}#scene{display:block;width:100%;height:100%;cursor:grab;position:absolute;touch-action:none}#scene:active{cursor:grabbing}.top{position:absolute;left:20px;right:20px;top:18px;pointer-events:none}.top>*{pointer-events:auto}.badge,.modes,.dock,.float{background:#27191fe8;border:1px solid #ffffff18;border-radius:12px;box-shadow:0 3px 16px #1f141922;backdrop-filter:blur(10px)}.badge{font-size:12px;gap:9px;padding:9px 13px}.dot{width:7px;height:7px;border-radius:50%;background:#75dfc3;box-shadow:0 0 8px #74efca45}.modes,.dock{padding:4px;gap:2px}.modes button{min-height:30px;font-size:12px;color:#d4c4cb}.modes .on,.dock .on,nav .on{background:#ff9dc724;color:#ffbbd8;font-weight:600}.dock{position:absolute;left:50%;bottom:23px;transform:translateX(-50%);gap:1px}.dock button{font-size:13px}.dock .square{width:31px;padding:0}.zoom{font:12px ui-monospace,monospace;min-width:42px;text-align:center}.float{position:absolute;left:20px;top:50%;transform:translateY(-50%);padding:4px;display:grid;gap:3px}.float button.on{background:#543945;color:#ffc4df}.float .divider{height:1px;width:23px;margin:2px 5px}.hint{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:#e6d0da;pointer-events:none;text-shadow:0 1px 3px #1d1418}.axis{position:absolute;right:24px;bottom:25px;width:54px;height:54px;pointer-events:none}aside{min-height:0;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column}.asidehead{padding:22px 20px 14px;border-bottom:1px solid var(--line)}h1{font-size:19px;font-weight:600;letter-spacing:-.5px;margin:0}.reset{color:var(--muted);font-size:12px;padding:0 5px;min-height:26px}.reset svg{width:15px}nav{background:#1e1217;border-radius:11px;padding:4px;margin:16px 0 13px;gap:2px}nav button{flex:1;min-height:33px;color:var(--muted);font-size:13px;padding:0 6px}nav button.on{background:#4f3340}#searchbox{display:flex;align-items:center;border:1px solid #4b3a42;border-radius:9px;color:var(--muted);background:#23171c;gap:9px;padding:0 11px;height:38px}#searchbox:focus-within{border-color:#ff89b7}#searchbox input{background:none;border:none;outline:none;flex:1;min-width:0;color:white;font-size:13px}input::placeholder{color:#a78f9a}kbd{padding:0 6px;border:1px solid #534149;border-radius:4px;font-size:12px}#sections{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#5b4851 transparent;padding-bottom:18px}details{border-bottom:1px solid var(--line);padding:0 21px}summary{height:50px;cursor:pointer;list-style:none;gap:10px;font-weight:600;letter-spacing:.1px}summary::-webkit-details-marker{display:none}summary svg{width:16px;color:#af98a2}details[open] summary svg{transform:rotate(90deg);color:var(--purple)}summary small{font-weight:400;color:#b199a4;margin-right:auto;background:var(--sub);border-radius:5px;padding:0 6px;font-size:11px}.control{padding:4px 0 10px}.control:last-child{margin-bottom:6px}.label{gap:8px;min-height:25px;color:#e7d9df;font-size:13px}.value{color:#ffc3dc;background:#3f2b34;border:1px solid #503b44;width:65px;justify-content:flex-end;border-radius:6px;font-size:12px;padding:3px 6px 3px 1px;flex:none}.value input{font-size:12px;width:100%;min-width:0;background:none;border:0;text-align:right;padding:0 3px 0 0;font-variant-numeric:tabular-nums;appearance:textfield}.value input::-webkit-inner-spin-button{appearance:none}.control.changed .label>span:first-child:before{content:'• ';color:var(--purple)}input[type=range]{appearance:none;width:100%;display:block;background:none;margin:4px 0 0;height:17px;cursor:pointer;--fill:linear-gradient(to right,#5b444e,#5b444e)}input[type=range]::-webkit-slider-runnable-track{background:var(--fill);height:4px;border-radius:4px}input[type=range]::-moz-range-track{background:var(--fill);height:4px;border-radius:4px}input[type=range]::-webkit-slider-thumb{appearance:none;border:2px solid #ffd1e5;background:#ff84b8;border-radius:50%;width:13px;height:13px;margin-top:-4.5px;box-shadow:0 1px 4px #23151b}input[type=range]::-moz-range-thumb{background:var(--purple);width:11px;height:11px;border-radius:50%;border:none}input[type=checkbox]{appearance:none;width:35px;height:20px;border-radius:12px;background:#594850;cursor:pointer;flex:none;position:relative}input[type=checkbox]:before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;background:white;border-radius:50%}input:checked{background:#e65b96}input:checked:before{left:18px}input[type=color]{width:48px;height:28px;border:0;background:transparent;cursor:pointer;padding:0}input[type=color]::-webkit-color-swatch{border:1px solid #ffffff44;border-radius:6px}.control select{font-size:12px;background:#45313a;max-width:53%;min-height:32px;padding:4px}.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:8px}.palette button{min-height:24px;border:1px solid #ffffff27;border-radius:6px}.palette button:hover{outline:1px solid white}.bottom{padding:12px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.bottom button{min-height:26px;font-size:12px;padding:2px 7px;color:var(--purple)}.bottom button.on{background:#543945}footer{height:31px;padding:0 20px;background:#201419;border-top:1px solid var(--line);color:#b299a4;flex:none;font-size:11.5px;gap:12px}footer .row{gap:10px}#loader{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#36232c;z-index:3;gap:14px;padding:20px}#loader progress{accent-color:var(--purple);width:220px;max-width:100%;margin:auto;height:6px}[hidden]{display:none!important}#toast{position:absolute;left:50%;bottom:90px;background:#201419f7;font-size:13px;padding:10px 14px;border-radius:8px;transform:translateX(-50%);z-index:4;width:max-content;max-width:90%}.empty{padding:30px 20px;color:#c3aab5}dialog{background:var(--panel);color:var(--text);border:1px solid #5e4751;border-radius:16px;width:min(430px,92%);padding:24px}dialog::backdrop{background:#18080faa}dialog p{color:#d4bdc7}dialog h2{margin:0;font-size:19px}dialog .row{justify-content:end;gap:8px}.mobile{display:none}@media(max-width:980px){.app,.slash,.tag,.hint,.axis,.wide{display:none}.tools .open{padding:0 8px}.brand{font-size:17px}.modes button{padding:0 7px}.top{left:10px;right:10px}.float{left:10px}.dock button{padding:0 6px}.dock .divider{margin:0 4px}header{padding:0 13px}}@media(max-width:750px){header{height:52px;gap:6px}.mark{width:28px;height:28px}.brand{font-size:16px}.logo{gap:5px}.tools{gap:1px}.tools button{height:30px;padding:0 8px}.tools .divider,.tools span,footer,.badge .muted{display:none}main{grid-template-columns:1fr;grid-template-rows:45% 55%}aside{border-left:0;border-top:1px solid #5d444f}.asidehead{padding:9px 15px}.asidehead h1{font-size:16px}nav{margin:7px 0}.top{top:8px}.modes span,.badge,.dock .divider,.dock .zoom{display:none}.top{justify-content:flex-end}.dock{bottom:6px}.dock button,.float button{min-height:26px}.float{left:7px}.float button{width:27px}#searchbox{height:32px}.bottom{padding:5px 15px}summary{height:43px}.control{padding-bottom:5px}#scene{height:100%}.square svg{width:16px}.modes button{min-height:26px}#toast{bottom:44px}}@media(max-height:630px){footer,.hint,.asidehead>.space{display:none}nav{margin:0 0 6px}.asidehead{padding:8px 15px}.bottom{padding:4px 15px}}
 .hint{display:none}.top{z-index:1}#searchbox{width:100%}details[open] summary{height:46px}.asidehead{padding-top:17px}@media(max-width:750px){.asidehead{padding-top:8px}}@media(max-width:390px){.brand{font-size:14px}.dock button{font-size:12px}}@media(max-width:360px){.tools button{padding:0 6px;width:29px}header{padding:0 6px}}@media(max-height:630px){.asidehead>.space{display:flex}.asidehead h1{font-size:14px}.asidehead .reset{font-size:11px}} @media(max-width:1050px){.modes button{padding:0 6px;gap:4px}.modes [data-style=3] span{display:inline}}@media(max-width:730px){.modes button[data-style] span{display:none}.modes button[data-style]{padding:0 8px}}</style><style>#hand76[aria-pressed=true]{background:#ef5998;color:white}#hand76{display:inline-flex;align-items:center}@media(max-width:850px){#markOpen{max-width:76px;overflow:hidden}}</style></head><body>
-<header><div class="row logo"><svg class=mark viewBox="0 0 40 40"><path d="M18 1C20 14 23 18 36 20C23 22 20 26 18 39C16 26 13 22 0 20C13 18 16 14 18 1Z"/><path d="M32 0Q33 7 40 8Q33 9 32 16Q31 9 24 8Q31 7 32 0" fill="#ffe9f3"/><path d="M18 13L21 20L18 27L15 20Z" fill="#38232c"/></svg><span class=brand>Starlight</span></div><span class=slash>/</span><span class=app>Body Studio</span><span class=tag>1.44 α</span><button id=markOpen>Разметка стыка</button><div class=tools><button id=hand76 aria-pressed="false" title="Проверка весов и пружинного возврата">Рука</button><button id=remember title="Сохранить состояние A">В A</button><button id=swap disabled>A/B</button><button id=png>PNG</button><button id=undo class=square title="Отменить · Ctrl+Z" data-i=undo disabled></button><button id=redo class=square title="Вернуть · Ctrl+Shift+Z" data-i=redo disabled></button><div class=divider></div><button id=openFile class=open data-i=folder title="Открыть ZIP модели или JSON настроек"><span>Открыть</span></button><button class=save id=save data-i=save title="Сохранить настройки JSON"><span>Сохранить пресет</span></button></div><input hidden id=file type=file accept=".json,.zip,.fbx"></header>
+<header><div class="row logo"><svg class=mark viewBox="0 0 40 40"><path d="M18 1C20 14 23 18 36 20C23 22 20 26 18 39C16 26 13 22 0 20C13 18 16 14 18 1Z"/><path d="M32 0Q33 7 40 8Q33 9 32 16Q31 9 24 8Q31 7 32 0" fill="#ffe9f3"/><path d="M18 13L21 20L18 27L15 20Z" fill="#38232c"/></svg><span class=brand>Starlight</span></div><span class=slash>/</span><span class=app>Body Studio</span><span class=tag>1.50 α</span><button id=markOpen>Разметка стыка</button><div class=tools><button id=hand76 aria-pressed="false" title="Проверка весов и пружинного возврата">Рука</button><button id=remember title="Сохранить состояние A">В A</button><button id=swap disabled>A/B</button><button id=png>PNG</button><button id=undo class=square title="Отменить · Ctrl+Z" data-i=undo disabled></button><button id=redo class=square title="Вернуть · Ctrl+Shift+Z" data-i=redo disabled></button><div class=divider></div><button id=openFile class=open data-i=folder title="Открыть ZIP модели или JSON настроек"><span>Открыть</span></button><button class=save id=save data-i=save title="Сохранить настройки JSON"><span>Сохранить пресет</span></button></div><input hidden id=file type=file accept=".json,.zip,.fbx"></header>
 <main><section id=stage><canvas id=scene aria-label="Интерактивная 3D-модель тела"></canvas><div class="space top"><div class=badge><i class=dot></i>Body.fbx <span class=muted id=verts>23 854 вершины</span></div><div class=modes><button class=on data-i=ball title="Материалы" data-style=0><span>Материалы</span></button><button data-i=solid title="Форма" data-style=1><span>Форма</span></button><button data-i=mesh title="Сетка поверх формы" data-style=2><span>Сетка</span></button><button data-i=wire title="Каркас · сквозные рёбра" data-style=3><span>Каркас</span></button></div></div><div class=float><button class="square on" data-i=orbit id=orbit title="Вращение"></button><button class=square data-i=pan id=pan title="Перемещение"></button><button class=square id=tiltBtn title="Наклон персонажа" aria-label="Наклон персонажа" aria-expanded="false" style="font-size:21px">↷</button><div class=divider></div><button class=square id=bg data-i=bg title="Сменить фон"></button><button class=square id=fit data-i=fit title="Вписать в окно · F"></button></div><section id=tiltBox hidden style="position:absolute;left:62px;top:50%;transform:translateY(-50%);background:#27191ff7;border:1px solid #ffffff24;border-radius:13px;box-shadow:0 8px 28px #15091255;padding:14px;z-index:12;width:min(236px,calc(100% - 75px));color:#f6e6ef;font-size:13px"><label for=tilt67>Наклон персонажа</label><output style="float:right;color:#ffaacb" id=degrees67>0°</output><input style="width:100%;margin:15px 0;accent-color:#ff9dc7" type=range min=-180 max=180 step=1 value=0 id=tilt67><label for=side75>В стороны</label><output style="float:right;color:#ffaacb" id=sideValue>0°</output><input style="width:100%;margin:15px 0;accent-color:#ff9dc7" type=range min=-90 max=90 step=1 value=0 id=side75><div style="display:flex;justify-content:space-between"><button data-tilt=0>Стоя</button><button data-tilt=90>90°</button><button data-tilt=180>180°</button></div><button id=pulse77 type=button title="Импульс для груди, живота, ягодиц, бёдер, рук и активного модуля" style="width:100%;margin-top:12px;background:#583648;border-radius:8px;justify-content:center;padding:8px;color:#ffe3ee">↕ Проверить инерцию</button></section><div id=note class=hint>Перетащите для вращения　·　Колесо для масштаба</div><div class=dock><button data-yaw=0 class=on>Анфас</button><button data-yaw=.73>¾</button><button data-yaw=1.570796>Профиль</button><div class=divider></div><button class=square data-i=minus id=minus title="Отдалить"></button><span class=zoom id=zoom>100%</span><button class=square data-i=plus id=plus title="Приблизить"></button></div><canvas class=axis id=axis width=108 height=108></canvas><div id=msg></div><div hidden id=loader><b id=status>Чтение Body.fbx…</b><progress max=20 id=progress value=0></progress></div></section>
 <aside><div class=asidehead><div class=space><h1>Настройки тела</h1><button class=reset data-i=reset id=reset>Сбросить</button></div><nav><button class=on>Форма</button><button>Одежда</button><button>Детали</button><button>Цвета</button><button>Анализ</button></nav><label id=searchbox><i data-i=search class=row></i><input type=search placeholder="Найти параметр" id=find autocomplete=off><kbd>/</kbd></label></div><div id=sections></div><div class="space bottom"><span id=total>138 настроек</span><button id=modified>Изменено: 0</button></div></aside></main>
 <footer><div class=row><i class=dot></i><span id=state>Модель загружена</span><span>·</span><span id=version>BodySchema 7</span></div><div class=row><span>WebGL 2</span>·<span>Двойной щелчок по названию — сброс</span></div></footer>
@@ -93,7 +93,7 @@ if(style>=2)for(let {proj:d,edges:e,sealed,hiddenIDs} of active)for(let i=0;i<e.
  for(let j=0;j<ids.length;j++){let k=ids[j]*3;out[3*j]=n[k];out[3*j+1]=n[k+1];out[3*j+2]=n[k+2]}
  g.bindBuffer(g.ARRAY_BUFFER,m.normBuffer);g.bufferSubData(g.ARRAY_BUFFER,0,out);
 }
-/*SmoothBodyEnd*/function setup(raw){const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});if(!gl)return software(raw);const g=gl,p=g.createProgram(),loc=n=>g.getUniformLocation(p,n);for(let [typ,src] of [[g.VERTEX_SHADER,`layout(location=4) in vec3 seamMap41;out vec3 Q41;layout(location=5) in vec3 bind47;out vec3 uv47;layout(location=6) in float rear52;out float mask52;layout(location=0) in vec3 pos;layout(location=3) in vec3 normal30;out vec3 smooth30;layout(location=1) in vec2 uv;uniform vec4 frame;uniform mat3 R;layout(location=2) in vec4 seam;out vec4 S;out vec2 U;out vec3 V;void main(){mask52=rear52;uv47=bind47;Q41=seamMap41;smooth30=R*normal30;S=vec4(R*seam.xyz,seam.w);U=uv;V=R*(pos-vec3(0.,0.,.686));gl_Position=vec4(V.xy*frame.xy+frame.zw,-V.z,1.);}`],[g.FRAGMENT_SHADER,`in vec3 smooth30;in vec4 S;in vec2 U;in vec3 V;out vec4 color;uniform int mode,obj;uniform bool wireOnly;uniform sampler2D base,flatMap,zones,regions,extra,ramp,accents;uniform vec3 anchor[3],localBase[6],extraColor,metalColor;uniform sampler2D moduleAO;uniform mat3 R;uniform sampler2D contact48;uniform int rimPass;uniform float moduleStrength;uniform int packedModule;uniform vec2 weights;uniform float factor;uniform vec4 tones[6];in vec3 Q41;in vec3 uv47;in float mask52;vec3 skin41(vec2 st,vec3 n){vec3 c;vec2 px=fract(st)*4096.;vec2 f=(px-vec2(1222.,2371.))/vec2(1693.,1374.);vec3 signal=texture(base,st).rgb;if(all(lessThan(abs(f-.5),vec2(.5))))signal=mix(signal,texture(flatMap,f).rgb,factor);vec3 shade=vec3(0.);for(int i=0;i<3;i++){vec3 gain=texture(ramp,vec2(((1.-signal[i])*255.+.5)/256.,(2.5-float(i))/3.)).rgb/anchor[i];if(i==0)shade=gain;else shade=mix(shade,gain,weights[i-1]);}vec3 a=tones[0].rgb*mix(vec3(1.),shade,tones[0].a);vec4 ink=texture(accents,(px-vec2(1259.,0.))/vec2(1578.,3940.));vec3 z=texture(zones,(px-vec2(18.,3539.))/vec2(4060.,523.)).rgb;vec2 r=texture(regions,(px-vec2(2012.,1155.))/vec2(72.,627.)).rg;if(max(z.z,max(r.x,r.y))>.00001)ink.rgb*=tones[0].rgb/anchor[0];a=mix(a,ink.rgb,ink.a);float m[6]=float[6](1.-max(max(max(z.x,z.y),z.z),max(r.x,r.y)),z.x,z.y,z.z,r.x,r.y);vec3 original=a;for(int i=1;i<6;i++)a=mix(a,tones[i].rgb*(original/localBase[i-1]),tones[i].a*m[i]);vec3 n50=n;c=mix(12.92*a,1.055*pow(max(a,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),a))*(.90+.10*clamp(dot(n50,normalize(vec3(-.4,.65,1.))),0.,1.));return c;}void main(){vec3 n=normalize(dot(smooth30,smooth30)>.000001?smooth30:vec3(0.,0.,1.));if(n.z<0.)n=-n;if(obj==1&&length(S.xyz)>.001){vec3 t=normalize(S.xyz);if(t.z<0.)t=-t;n=normalize(mix(n,t,min(length(S.xyz),1.)));}float l=.90+.10*max(dot(n,normalize(vec3(-.4,.65,1.))),0.);if(obj==1&&rimPass>0&&mode==0){vec3 moduleN=normalize(smooth30+vec3(0.,0.,1e-8));vec3 skinN=S.xyz;float weight=clamp(length(skinN),0.,1.);if(dot(skinN,moduleN)<0.)skinN=-skinN;vec3 joined=normalize(moduleN*(1.-weight)+skinN);float light=dot(joined,normalize(vec3(-.4,.65,1.)));float facing=smoothstep(-.24,.24,joined.z);l=.90+.10*mix(max(-light,0.),max(light,0.),facing);}vec3 c=vec3(.82,.85,.92)*l;if(mode==2)c=vec3(.37,.22,.32)*l;if(mode==3)c=wireOnly?vec3(.82,.75,1.):vec3(1.,.69,.82)*(.55+.45*l);if(mode==0){if(obj==0){c=skin41(U,n);}else if(obj==1){float stitch42=rimPass==1?smoothstep(0.,1.,S.w):0.;vec3 gain=mix(texture(extra,U).rgb,texture(extra,Q41.xy).rgb,stitch42);if(packedModule==1){float r=230./255.-gain.r,gg=r-gain.g,bb=gg-gain.b+8./255.;vec3 val=max(vec3(0.),vec3(r,gg,bb));gain=mix(pow((val+.055)/1.055,vec3(2.4)),val/12.92,lessThan(val,vec3(.04045)));float edge35=smoothstep(0.,1.,clamp(length(S.xyz),0.,1.));vec3 ao35=mix(texture(moduleAO,U).rrr,texture(moduleAO,Q41.xy).rrr,stitch42);gain*=mix(ao35,vec3(1.),.76*edge35);gain=mix(gain,localBase[5],.25*edge35);}c=pow(extraColor*mix(vec3(1.),gain/localBase[5],moduleStrength),vec3(.45455))*l;}else c=pow(metalColor,vec3(.45455))*l;}if(obj==1&&rimPass==2&&mode==0){float graz=1.-smoothstep(.08,.55,abs(normalize(smooth30).z));vec3 neutral=pow(extraColor,vec3(.45455))*l*vec3(.96,.94,.94);float w44=.90*graz*smoothstep(.12,.80,abs(R[1].x));vec3 corrected44=mix(c,neutral,w44);c=corrected44*(1.-.055*w44);}if(obj==1&&mode==0&&rimPass>0&&uv47.z>.01){float blend47=smoothstep(.04,1.,uv47.z);vec3 base47=skin41(uv47.xy/uv47.z,n);vec4 lit48=texelFetch(contact48,ivec2(gl_FragCoord.xy),0);float valid48=smoothstep(.95,1.,lit48.a)*(1.-smoothstep(.16,.32,distance(lit48.rgb,base47)));vec3 skin48=mix(base47,lit48.rgb,valid48);float side51=smoothstep(.60,.93,abs(R[1].x));c=mix(c,skin48,smoothstep(.02,.88,uv47.z)*(1.-side51));}if(obj==1&&mode==0){float shadow52=mask52*(1.2-.2*mask52);c*=vec3(1.)-vec3(.135,.165,.16)*shadow52;}float opacity=obj==1&&mode==0&&rimPass==1?smoothstep(0.,1.,S.w):1.;if(opacity<.003)discard;color=vec4(c,opacity);}`]]){let s=g.createShader(typ);g.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(p,s)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));g.useProgram(p);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
+/*SmoothBodyEnd*/function setup(raw){const gl=canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});if(!gl)return software(raw);const g=gl,p=g.createProgram(),uniforms133=new Map(),loc=n=>{if(!uniforms133.has(n))uniforms133.set(n,g.getUniformLocation(p,n));return uniforms133.get(n)};for(let [typ,src] of [[g.VERTEX_SHADER,`layout(location=4) in vec3 seamMap41;out vec3 Q41;layout(location=5) in vec3 bind47;out vec3 uv47;layout(location=6) in float rear52;out float mask52;layout(location=0) in vec3 pos;layout(location=3) in vec3 normal30;out vec3 smooth30;layout(location=1) in vec2 uv;uniform vec4 frame;uniform mat3 R;layout(location=2) in vec4 seam;out vec4 S;out vec2 U;out vec3 V;void main(){mask52=rear52;uv47=bind47;Q41=seamMap41;smooth30=R*normal30;S=vec4(R*seam.xyz,seam.w);U=uv;V=R*(pos-vec3(0.,0.,.686));gl_Position=vec4(V.xy*frame.xy+frame.zw,-V.z,1.);}`],[g.FRAGMENT_SHADER,`in vec3 smooth30;in vec4 S;in vec2 U;in vec3 V;out vec4 color;uniform int mode,obj;uniform bool wireOnly;uniform sampler2D base,flatMap,zones,regions,extra,ramp,accents;uniform vec3 anchor[3],localBase[6],extraColor,metalColor;uniform sampler2D moduleAO;uniform mat3 R;uniform sampler2D contact48;uniform int rimPass;uniform float moduleStrength;uniform int packedModule;uniform vec2 weights;uniform float factor;uniform vec4 tones[6];in vec3 Q41;in vec3 uv47;in float mask52;vec3 skin41(vec2 st,vec3 n){vec3 c;vec2 px=fract(st)*4096.;vec2 f=(px-vec2(1222.,2371.))/vec2(1693.,1374.);vec3 signal=texture(base,st).rgb;if(all(lessThan(abs(f-.5),vec2(.5))))signal=mix(signal,texture(flatMap,f).rgb,factor);vec3 shade=vec3(0.);for(int i=0;i<3;i++){vec3 gain=texture(ramp,vec2(((1.-signal[i])*255.+.5)/256.,(2.5-float(i))/3.)).rgb/anchor[i];if(i==0)shade=gain;else shade=mix(shade,gain,weights[i-1]);}vec3 a=tones[0].rgb*mix(vec3(1.),shade,tones[0].a);vec4 ink=texture(accents,(px-vec2(1259.,0.))/vec2(1578.,3940.));vec3 z=texture(zones,(px-vec2(18.,3539.))/vec2(4060.,523.)).rgb;vec2 r=texture(regions,(px-vec2(2012.,1155.))/vec2(72.,627.)).rg;if(max(z.z,max(r.x,r.y))>.00001)ink.rgb*=tones[0].rgb/anchor[0];a=mix(a,ink.rgb,ink.a);float m[6]=float[6](1.-max(max(max(z.x,z.y),z.z),max(r.x,r.y)),z.x,z.y,z.z,r.x,r.y);vec3 original=a;for(int i=1;i<6;i++)a=mix(a,tones[i].rgb*(original/localBase[i-1]),tones[i].a*m[i]);vec3 n50=n;c=mix(12.92*a,1.055*pow(max(a,vec3(0.)),vec3(1./2.4))-.055,step(vec3(.0031308),a))*(.90+.10*clamp(dot(n50,normalize(vec3(-.4,.65,1.))),0.,1.));return c;}void main(){vec3 n=normalize(dot(smooth30,smooth30)>.000001?smooth30:vec3(0.,0.,1.));if(n.z<0.)n=-n;if(obj==1&&length(S.xyz)>.001){vec3 t=normalize(S.xyz);if(t.z<0.)t=-t;n=normalize(mix(n,t,min(length(S.xyz),1.)));}float l=.90+.10*max(dot(n,normalize(vec3(-.4,.65,1.))),0.);if(obj==1&&rimPass>0&&mode==0){vec3 moduleN=normalize(smooth30+vec3(0.,0.,1e-8));vec3 skinN=S.xyz;float weight=clamp(length(skinN),0.,1.);if(dot(skinN,moduleN)<0.)skinN=-skinN;vec3 joined=normalize(moduleN*(1.-weight)+skinN);float light=dot(joined,normalize(vec3(-.4,.65,1.)));float facing=smoothstep(-.24,.24,joined.z);l=.90+.10*mix(max(-light,0.),max(light,0.),facing);}vec3 c=vec3(.82,.85,.92)*l;if(mode==2)c=vec3(.37,.22,.32)*l;if(mode==3)c=wireOnly?vec3(.82,.75,1.):vec3(1.,.69,.82)*(.55+.45*l);if(mode==0){if(obj==0){c=skin41(U,n);}else if(obj==1){float stitch42=rimPass==1?smoothstep(0.,1.,S.w):0.;vec3 gain=mix(texture(extra,U).rgb,texture(extra,Q41.xy).rgb,stitch42);if(packedModule==1){float r=230./255.-gain.r,gg=r-gain.g,bb=gg-gain.b+8./255.;vec3 val=max(vec3(0.),vec3(r,gg,bb));gain=mix(pow((val+.055)/1.055,vec3(2.4)),val/12.92,lessThan(val,vec3(.04045)));float edge35=smoothstep(0.,1.,clamp(length(S.xyz),0.,1.));vec3 ao35=mix(texture(moduleAO,U).rrr,texture(moduleAO,Q41.xy).rrr,stitch42);gain*=mix(ao35,vec3(1.),.76*edge35);gain=mix(gain,localBase[5],.25*edge35);}c=pow(extraColor*mix(vec3(1.),gain/localBase[5],moduleStrength),vec3(.45455))*l;}else c=pow(metalColor,vec3(.45455))*l;}if(obj==1&&rimPass==2&&mode==0){float graz=1.-smoothstep(.08,.55,abs(normalize(smooth30).z));vec3 neutral=pow(extraColor,vec3(.45455))*l*vec3(.96,.94,.94);float w44=.90*graz*smoothstep(.12,.80,abs(R[1].x));vec3 corrected44=mix(c,neutral,w44);c=corrected44*(1.-.055*w44);}if(obj==1&&mode==0&&rimPass>0&&uv47.z>.01){float blend47=smoothstep(.04,1.,uv47.z);vec3 base47=skin41(uv47.xy/uv47.z,n);vec4 lit48=texelFetch(contact48,ivec2(gl_FragCoord.xy),0);float valid48=smoothstep(.95,1.,lit48.a)*(1.-smoothstep(.16,.32,distance(lit48.rgb,base47)));vec3 skin48=mix(base47,lit48.rgb,valid48);float side51=smoothstep(.60,.93,abs(R[1].x));c=mix(c,skin48,smoothstep(.02,.88,uv47.z)*(1.-side51));}if(obj==1&&mode==0){float shadow52=mask52*(1.2-.2*mask52);c*=vec3(1.)-vec3(.135,.165,.16)*shadow52;}float opacity=obj==1&&mode==0&&rimPass==1?smoothstep(0.,1.,S.w):1.;if(opacity<.003)discard;color=vec4(c,opacity);}`]]){let s=g.createShader(typ);g.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(p,s)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));g.useProgram(p);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
 let read=([a,n],C=Float32Array)=>new C(raw.buffer,raw.byteOffset+a,n);function buffer(data,target=g.ARRAY_BUFFER){let b=g.createBuffer();g.bindBuffer(target,b);g.bufferData(target,data,g.STATIC_DRAW);return b}
 for(let m of data.meshes){m.vao=g.createVertexArray();g.bindVertexArray(m.vao);m.base=read(m.base);m.ids=read(m.ids,Uint32Array);m.xyz=new Float32Array(m.ids.length*3);for(let n in m.keys)m.keys[n]=read(m.keys[n]);m.sumNormals=new Float32Array(m.base.length);m.normals=new Float32Array(m.xyz.length);m.normBuffer=buffer(m.normals);g.enableVertexAttribArray(3);g.vertexAttribPointer(3,3,g.FLOAT,false,0,0);m.buf=buffer(m.xyz);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,3,g.FLOAT,false,0,0);if(m===data.meshes[1]&&data.seam){m.fade=new Float32Array(m.ids.length*4);m.fadeBuf=buffer(m.fade);g.enableVertexAttribArray(2);g.vertexAttribPointer(2,4,g.FLOAT,false,0,0)}m.skinUV=read(m.uv);if(m===data.meshes[1]){let table42=data.surfaceRig.uv,map42=new Float32Array(m.ids.length*3);m.ids.forEach((id,i)=>{let uv=table42[id*2+(m.skinUV[i*2]>.5?1:0)];if(uv)map42.set([...uv,1],i*3)});let b47=data.meshes[0],skin47=new Float32Array(map42.length),dict47=new Map;for(let r of data.seam)if(r[7]===1){let u=0,v=0;for(let j=0;j<3;j++){let t=b47.ids.indexOf(r[j+1])*2;u+=b47.skinUV[t]*r[j+4];v+=b47.skinUV[t+1]*r[j+4]}dict47.set(r[0],[u,v,1])}m.ids.forEach((id,i)=>{if(dict47.has(id))skin47.set(dict47.get(id),3*i)});let rear52=data.surfaceRig.shadow;buffer(Float32Array.from(m.ids,id=>rear52[id]||0));g.enableVertexAttribArray(6);g.vertexAttribPointer(6,1,g.FLOAT,false,0,0);buffer(skin47);g.enableVertexAttribArray(5);g.vertexAttribPointer(5,3,g.FLOAT,false,0,0);buffer(map42);g.enableVertexAttribArray(4);g.vertexAttribPointer(4,3,g.FLOAT,false,0,0)}m.texBuffer=buffer(m.skinUV);if(m.name==='Body'&&data.female){m.closedUV=m.skinUV.slice();for(let [i,x] of data.female.uv)m.closedUV[2*i]=x}g.enableVertexAttribArray(1);g.vertexAttribPointer(1,2,g.FLOAT,false,0,0);for(let k of ['tri','edges']){let arr=read(m[k],Uint32Array);m[k]={array:arr,buf:buffer(arr,g.ELEMENT_ARRAY_BUFFER),n:arr.length};if(m.closedUV){let hidden=new Set(data.female.remove),step=k==='tri'?3:2,keep=[];for(let j=0;j<arr.length;j+=step){let skip=false;for(let h=0;h<step;h++)if(hidden.has(m.ids[arr[j+h]]))skip=true;if(!skip)for(let h=0;h<step;h++)keep.push(arr[j+h])}m[k].closed={array:new Uint32Array(keep),buf:buffer(new Uint32Array(keep),g.ELEMENT_ARRAY_BUFFER),n:keep.length}}}}
 let tex=['base','flatMap','zones','regions','extra','ramp','accents','moduleAO'].map((k,i)=>{g.uniform1i(loc(k),i);g.activeTexture(g.TEXTURE0+i);let t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);return t}),loaded=-1,busy=false;
@@ -562,6 +562,24 @@ function pressureBench(canvas,modes,camera,rotate,unroll,tip,refresh,screen){
 }
 // One-way contacts on posed skin. BVHs are built lazily and refitted only
 // when the limb bounds intersect a compatible deformable region.
+// Compile leaf vertex lists once. Keep traversal order and exact bounds;
+// one mesh vertex can appear in many faces of the same leaf.
+function compileRefit(root,tri){
+ const leaves=[],branches=[],indices=[],ends=[];
+ function walk(n){if(!n.ids){walk(n.l);walk(n.r);branches.push(n);return}
+  const ids=new Set();if(tri){for(const j of n.ids){ids.add(tri[j]);ids.add(tri[j+1]);ids.add(tri[j+2])}}else for(const j of n.ids)ids.add(j);
+  for(const i of ids)indices.push(i*3);ends.push(indices.length);leaves.push(n)
+ }
+ walk(root);const keys=Uint32Array.from(indices),stop=Uint32Array.from(ends);
+ return function refit(p){let j=0;
+  for(let i=0;i<leaves.length;i++){
+   const n=leaves[i];let a=Infinity,b=a,c=a,d=-a,e=d,f=d;
+   for(;j<stop[i];j++){const k=keys[j],x=p[k],y=p[k+1],z=p[k+2];if(x<a)a=x;if(y<b)b=y;if(z<c)c=z;if(x>d)d=x;if(y>e)e=y;if(z>f)f=z}
+   n.a=a;n.b=b;n.c=c;n.d=d;n.e=e;n.f=f
+  }
+  for(let i=0;i<branches.length;i++){const n=branches[i],l=n.l,r=n.r;n.a=Math.min(l.a,r.a);n.b=Math.min(l.b,r.b);n.c=Math.min(l.c,r.c);n.d=Math.max(l.d,r.d);n.e=Math.max(l.e,r.e);n.f=Math.max(l.f,r.f)}
+ }
+}
 function limbContacts(data){
  const cfg=data.physics.contact,spec=cfg?.limbs;if(!spec)return {apply(){}};
  const sources=spec.sources.map(({name,tri})=>({name,leg:name.startsWith('Thigh'),tri,ids:[...new Set(tri)]}));
@@ -577,14 +595,20 @@ function limbContacts(data){
  const anchors=new Map();
  // Keep the material point of first contact, not the nearest point each
  // frame. Slide the anchor when the tangential load crosses the slip cap.
- function drag(k,shift,hit){const offset=[dx*shift,dy*shift,dz*shift,shift];if(!cfg.friction||!hit)return offset;
-  const rel=h=>[0,1,2].map(j=>h.w[0]*p[h.a+j]+h.w[1]*p[h.b+j]+h.w[2]*p[h.c+j]-p[k+j]);
-  let prev=anchors.get(k);if(!prev||prev.source!==hit.source||prev.frame!==frame-1){anchors.set(k,{...hit,base:rel(hit),frame});return offset}
-  prev.frame=frame;const now=rel(prev),delta=now.map((v,i)=>v-prev.base[i]),n=[dx,dy,dz],proj=delta[0]*dx+delta[1]*dy+delta[2]*dz;
-  const tangent=delta.map((v,i)=>v-proj*n[i]),length=Math.hypot(...tangent),cap=Math.min(cfg.friction.travel,shift*cfg.friction.coefficient),ratio=Math.min(1,cap/(length||1));
-  for(let j=0;j<3;j++)offset[j]+=tangent[j]*ratio;
-  if(length>cap){const cur=rel(hit);anchors.set(k,{...hit,base:cur.map((v,i)=>v-tangent[i]*ratio),frame})}
-  return offset
+ const reusableOffsets=[];
+ function relative(h,k,j){return h.w[0]*p[h.a+j]+h.w[1]*p[h.b+j]+h.w[2]*p[h.c+j]-p[k+j]}
+ function drag(k,shift,hit){const offset=reusableOffsets[k]??=[0,0,0,0];offset[0]=dx*shift;offset[1]=dy*shift;offset[2]=dz*shift;offset[3]=shift;
+  if(!cfg.friction||!hit)return offset;
+  let prev=anchors.get(k),tx=0,ty=0,tz=0;
+  if(prev&&prev.source===hit.source&&prev.frame===frame-1){
+   prev.frame=frame;const x=relative(prev,k,0)-prev.x,y=relative(prev,k,1)-prev.y,z=relative(prev,k,2)-prev.z,proj=x*dx+y*dy+z*dz;
+   tx=x-proj*dx;ty=y-proj*dy;tz=z-proj*dz;
+   const length=Math.hypot(tx,ty,tz),cap=Math.min(cfg.friction.travel,shift*cfg.friction.coefficient),ratio=Math.min(1,cap/(length||1));
+   tx*=ratio;ty*=ratio;tz*=ratio;offset[0]+=tx;offset[1]+=ty;offset[2]+=tz;if(length<=cap)return offset
+  }
+  if(!prev){prev={};anchors.set(k,prev)}
+  prev.source=hit.source;prev.a=hit.a;prev.b=hit.b;prev.c=hit.c;prev.w=hit.w;prev.frame=frame;
+  prev.x=relative(hit,k,0)-tx;prev.y=relative(hit,k,1)-ty;prev.z=relative(hit,k,2)-tz;return offset
  }
  function normal(i){const ring=adj.get(i),k=3*i,x=p[k],y=p[k+1],z=p[k+2];dx=dy=dz=0;
   for(let m=0;m<ring.length;m+=2){const a=ring[m],b=ring[m+1],ax=p[a]-x,ay=p[a+1]-y,az=p[a+2]-z,bx=p[b]-x,by=p[b+1]-y,bz=p[b+2]-z;dx+=az*by-ay*bz;dy+=ax*bz-az*bx;dz+=ay*bx-ax*by}
@@ -599,12 +623,11 @@ function limbContacts(data){
   }soft.clear()
  }
  let p,adj=null,dx,dy,dz,closest,valid,peak=0,hits=0;
- function bounds(q){let a=Infinity,b=a,c=a,d=-a,e=d,f=d;for(const i of q.ids){const k=i*3,x=p[k],y=p[k+1],z=p[k+2];a=Math.min(a,x);b=Math.min(b,y);c=Math.min(c,z);d=Math.max(d,x);e=Math.max(e,y);f=Math.max(f,z)}Object.assign(q,{a,b,c,d,e,f})}
- function tree(tri,faces){const q={};if(faces.length<=12){q.ids=faces.flatMap(j=>[tri[j],tri[j+1],tri[j+2]]);return q}
+ function bounds(q){let a=Infinity,b=a,c=a,d=-a,e=d,f=d;for(const i of q.ids){const k=i*3,x=p[k],y=p[k+1],z=p[k+2];a=Math.min(a,x);b=Math.min(b,y);c=Math.min(c,z);d=Math.max(d,x);e=Math.max(e,y);f=Math.max(f,z)}q.a=a;q.b=b;q.c=c;q.d=d;q.e=e;q.f=f}
+ function tree(tri,faces){const q={a:Infinity,b:Infinity,c:Infinity,d:-Infinity,e:-Infinity,f:-Infinity,l:null,r:null,ids:null};if(faces.length<=12){q.ids=faces.flatMap(j=>[tri[j],tri[j+1],tri[j+2]]);return q}
   const mid=faces.length>>1;let best=-1,axis=0;
   for(let i=0;i<3;i++){let lo=Infinity,hi=-Infinity;for(const j of faces){const v=p[3*tri[j]+i];lo=Math.min(lo,v);hi=Math.max(hi,v)}if(hi-lo>best){best=hi-lo;axis=i}}
   faces.sort((a,b)=>p[3*tri[a]+axis]-p[3*tri[b]+axis]);q.l=tree(tri,faces.slice(0,mid));q.r=tree(tri,faces.slice(mid));return q}
- function refit(q){if(q.ids){bounds(q);return}const {l,r}=q;refit(l);refit(r);q.a=Math.min(l.a,r.a);q.b=Math.min(l.b,r.b);q.c=Math.min(l.c,r.c);q.d=Math.max(l.d,r.d);q.e=Math.max(l.e,r.e);q.f=Math.max(l.f,r.f)}
  function trace(q,x,y,z){const u=x+dx*closest,v=y+dy*closest,w=z+dz*closest;
   if(Math.max(x,u)<q.a||Math.min(x,u)>q.d||Math.max(y,v)<q.b||Math.min(y,v)>q.e||Math.max(z,w)<q.c||Math.min(z,w)>q.f)return;
   if(!q.ids){trace(q.l,x,y,z);trace(q.r,x,y,z);return}
@@ -630,7 +653,7 @@ function limbContacts(data){
    for(let j=0;j<t.ids.length;j++){const i=t.ids[j],k=3*i,x=p[k],y=p[k+1],z=p[k+2];let amount=0,ready=false,paired=0,hardFace=null,softFace=null;
     for(const s of near){const pad=s.mask?spec.reach:0;if(x<s.a-pad||x>s.d+pad||y<s.b-pad||y>s.e+pad||z<s.c-pad||z>s.f+pad)continue;
      if(!ready){if(!normal(i))break;ready=true}
-     if(!s.ready){s.root??=tree(s.tri,Array.from({length:s.tri.length/3},(_,j)=>3*j));refit(s.root);s.ready=true}
+     if(!s.ready){s.root??=tree(s.tri,Array.from({length:s.tri.length/3},(_,j)=>3*j));s.fit??=compileRefit(s.root);s.fit(p);s.ready=true}
      closest=spec.reach;valid=false;contactSource=s;trace(s.root,x,y,z);
      if(valid&&s.mask){const own=t.weights[j]*gain*mat.compliance,other=otherWeight*s.gain*s.material.compliance;
       const candidate=Math.min(t.weights[j]*gain*mat.limit,closest*own/Math.max(.00001,own+other));if(candidate>paired){paired=candidate;softFace=face}}
@@ -643,11 +666,18 @@ function limbContacts(data){
   }
   // Spread the contact displacement (including skin drag) to the mobile
   // neighbours. Never add a second load to the central contact vertices.
-  for(const [t,ids] of bulk){let field=new Map();for(const i of ids)field.set(i,pending.get(3*i));
-   for(let pass=0;pass<6;pass++){const next=new Map();for(const [i,d] of field){const ring=adj.get(i),w=1/(1+ring.length/2);
-    for(let j=-2;j<ring.length;j+=2){const k=j<0?i:ring[j]/3;if(!t.mask.has(k))continue;let x=next.get(k);if(!x)next.set(k,x=[0,0,0]);for(let a=0;a<3;a++)x[a]+=w*d[a]}}
-    field=next}
-   for(const [i,d] of field){if(pending.has(3*i))continue;const w=spec.spread*t.mask.get(i)*t.gain;pending.set(3*i,[w*d[0],w*d[1],w*d[2],0])}
+  for(const [t,ids] of bulk){
+   // Compile the mask adjacency once and reuse the two diffusion buffers.
+   if(!t.flow){const map=new Map(t.ids.map((id,j)=>[id,j])),links=[],n=t.ids.length;
+    for(let j=0;j<n;j++){const ring=adj.get(t.ids[j]),dst=[3*j];for(let k=0;k<ring.length;k+=2){const other=map.get(ring[k]/3);if(other!==undefined)dst.push(3*other)}links.push({dst,w:1/(1+ring.length/2)})}
+    t.flow={map,links,a:new Float64Array(3*n),b:new Float64Array(3*n)}}
+   const {map,links,a,b}=t.flow;a.fill(0);
+   for(const i of ids){const k=3*map.get(i),d=pending.get(3*i);a[k]=d[0];a[k+1]=d[1];a[k+2]=d[2]}
+   for(let pass=0;pass<6;pass++){const from=pass%2?b:a,to=pass%2?a:b;to.fill(0);
+    for(let j=0;j<links.length;j++){const i=3*j;if(!(from[i]||from[i+1]||from[i+2]))continue;
+     const {dst,w}=links[j],x=from[i]*w,y=from[i+1]*w,z=from[i+2]*w;
+     for(let u=0;u<dst.length;u++){const k=dst[u];to[k]+=x;to[k+1]+=y;to[k+2]+=z}}}
+   for(let j=0;j<t.ids.length;j++){const i=3*j,k=3*t.ids[j];if(!(a[i]||a[i+1]||a[i+2])||pending.has(k))continue;const w=spec.spread*t.weights[j]*t.gain;pending.set(k,[w*a[i],w*a[i+1],w*a[i+2],0])}
   }bulk.clear();
   hits=pending.size;if(softHits)rim();for(const [k,d] of pending){p[k]+=d[0];p[k+1]+=d[1];p[k+2]+=d[2]}pending.clear();for(const [k,h] of anchors)if(h.frame!==frame)anchors.delete(k)
  }
@@ -655,13 +685,42 @@ function limbContacts(data){
 }
 // Two rigid links fitted to the morphed arm. Keep the solver in model space;
 // only the interaction handle is projected to the screen.
+// The arm socket is part of the torso, so the surface BVH has an opening
+// there. Close it with a chest-local clearance cone, not a world-space wall.
+function socketDirection(v,side,basis){
+ const sign=side==='L'?1:-1,proj=e=>v[0]*e[0]+v[1]*e[1]+v[2]*e[2];
+ const out=sign*proj(basis[0]),depth=proj(basis[1]),height=proj(basis[2]);
+ // An arm reaching across must clear the rib cage in depth first.
+ const tangent=Math.hypot(depth,height),minimum=.15*Math.max(0,-height)-.38*Math.abs(depth)-.28*Math.max(0,height);
+ if(out>=minimum&&tangent+out>1e-6)return v;
+ if(tangent<1e-6)return basis[1].map(x=>-x);
+ const scale=1/Math.hypot(minimum,tangent);
+ return basis[0].map((e,k)=>(sign*minimum*e+depth*basis[1][k]+height*basis[2][k])*scale)
+}
+// Follow the arc of the elbow drag, including the hand carried by it.
+// A single straight segment would cut across the chest on a large drag.
+function safeArmArc(p,n,axis,t,barrier,ids){
+ if(!barrier||!ids?.length)return t;
+ const [x,y,z]=axis,[a,b,c]=n.a,steps=Math.ceil(t/.12);
+ let prev=barrier.from??=new Float32Array(p.length),next=barrier.to??=new Float32Array(p.length);
+ for(const i of ids){const k=i*3;prev[k]=p[k];prev[k+1]=p[k+1];prev[k+2]=p[k+2]}
+ for(let j=1;j<=steps;j++){
+  const angle=t*j/steps,C=Math.cos(angle),S=Math.sin(angle);
+  for(const i of ids){const k=i*3,u=p[k]-a,v=p[k+1]-b,w=p[k+2]-c,h=(x*u+y*v+z*w)*(1-C);
+   next[k]=a+C*u+S*(y*w-z*v)+x*h;next[k+1]=b+C*v+S*(z*u-x*w)+y*h;next[k+2]=c+C*w+S*(x*v-y*u)+z*h}
+  const hit=barrier.sweep(prev,next,ids);if(hit)return Math.max(0,(j-1+hit.t)*t/steps-.009);
+  const tmp=prev;prev=next;next=tmp
+ }return t
+}
+const keyMaps=new WeakMap();
+function shapeIndex(shape){let map=keyMaps.get(shape);if(!map){map=new Map();for(let j=0;j<shape.data.length;j+=4)map.set(shape.data[j],j);keyMaps.set(shape,map)}return map}
 function armChain(p,arm,target,angles=[0,0],reference=p){
  const plus=(a,b,s=1)=>a.map((x,i)=>x+s*b[i]),diff=(a,b)=>plus(a,b,-1),mul=(a,s)=>a.map(x=>x*s),dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];
- const [A,B,C]=arm.anchors.map(row=>[0,1,2].map(j=>row.reduce((s,i)=>s+reference[3*i+j],0)/row.length));
+ const [A,B,C,D]=arm.anchors.map(row=>[0,1,2].map(j=>row.reduce((s,i)=>s+reference[3*i+j],0)/row.length));
  const rad=Math.PI/180,limits=arm.limits||{elbow:145,shoulder:135,bend:65,roll:80};
  const clamp=(a,max)=>Math.max(-max,Math.min(max,a))*rad;
  const tilt=clamp(angles[0],angles[0]<0?(limits.extend??limits.bend):limits.bend),twist=clamp(angles[1],limits.roll);
- if(!target&&!tilt&&!twist)return {wrist:C,elbow:B,shoulder:A};
+ if(!target&&!tilt&&!twist)return {wrist:C,elbow:B,shoulder:A,tip:D};
  const u=diff(B,A),v=diff(C,B),l=len(u),r=len(v),to=diff(target||C,A),axis=unit(len(to)<1e-6?u:to);
  const minReach=Math.sqrt(l*l+r*r+2*l*r*Math.cos(limits.elbow*rad));
  const reach=Math.min(l+r-.00001,Math.max(minReach,len(to)));
@@ -677,6 +736,9 @@ function armChain(p,arm,target,angles=[0,0],reference=p){
   const corrected=plus(mul(rest,Math.cos(limit)),tangent,Math.sin(limit));
   W=plus(A,rotation(swing,corrected)(diff(W,A)));E=plus(A,corrected,l);
  }
+ if(target&&arm.chestFrame){const dir=unit(diff(E,A)),safe=socketDirection(dir,arm.side,arm.chestFrame);
+  if(safe!==dir){W=plus(A,rotation(dir,safe)(diff(W,A)));E=plus(A,safe,l)}
+ }
  function rotation(from,to){const a=unit(from),b=unit(to),d=dot(a,b),k=cross(a,b);if(d<-.99999){const axis=unit(cross(a,Math.abs(a[2])<.8?[0,0,1]:[1,0,0]));return x=>plus(mul(axis,2*dot(axis,x)),x,-1)}return x=>{const c=cross(k,x);return plus(plus(x,c),cross(k,c),1/(1+d))}}
  // Transport one anatomical frame through the elbow. Two independent
  // shortest rotations can differ by a half turn near a folded arm.
@@ -688,31 +750,61 @@ function armChain(p,arm,target,angles=[0,0],reference=p){
  function turn(x,n,t){const c=Math.cos(t);return plus(plus(mul(x,c),cross(n,x),Math.sin(t)),n,dot(x,n)*(1-c))}
  const upper=x=>turn(carry(x),elbow,roll),prev=unit(upper(v)),h=cross(prev,fore),joint=unit(h),angle=Math.atan2(len(h),dot(prev,fore));
  const lower=x=>turn(upper(x),joint,angle);
+ // The same rest-space keys are used for full skinning and sparse collision probes.
+ const fixes=arm.correctives;
+ if(fixes){
+  function applyKey(name,value,rotateDelta){const shape=fixes[name+arm.side];if(!shape||value<=shape.start)return;
+   const u=Math.min(1,(value-shape.start)/(shape.peak-shape.start)),gain=u*u*(3-2*u),d=shape.data;
+   function addAt(j){const k=d[j]*3,v=rotateDelta([d[j+1],d[j+2],d[j+3]]);for(let i=0;i<3;i++)p[k+i]+=gain*v[i]}
+   if(arm.partial){const byId=shapeIndex(shape);for(let j=0;j<s.length;j+=3){const i=byId.get(s[j]);if(i!==undefined)addAt(i)}}else for(let j=0;j<d.length;j+=4)addAt(j)
+  }
+  const local=arm.localFrame||[[1,0,0],[0,1,0],[0,0,1]],world=x=>[0,1,2].map(i=>x[0]*local[0][i]+x[1]*local[1][i]+x[2]*local[2][i]);
+  const lift=Math.asin(Math.max(-1,Math.min(1,dot(elbow,local[2]))))*Math.min(1,Math.max(0,1+dot(elbow,rest)*2));
+  if(target&&!arm.directShoulder)applyKey('Upper_arm_',lift,world);
+  const localHinge=unit([dot(joint,upper([1,0,0])),dot(joint,upper([0,1,0])),dot(joint,upper([0,0,1]))]);
+  const rollHinge=rotation(world([0,0,side]),localHinge);
+  applyKey('Lower_arm_',angle*Math.sqrt(Math.max(0,dot(world([0,0,side]),localHinge))),x=>rollHinge(world(x)));
+  applyKey('Hand_',tilt*Math.max(0,1-(twist/(80*rad))**2),world)
+ }
  // Interpolate rotation about the joint centre, not two vertex positions.
  // This keeps the elbow radius even when the arm folds tightly.
+ // Evaluate the rigid bases once. Only blended elbow vertices need sin/cos.
+ const U=upper([1,0,0]),V=upper([0,1,0]),Z=upper([0,0,1]),ax=joint[0],ay=joint[1],az=joint[2],ca=Math.cos(angle),sa=Math.sin(angle);
  for(let j=0;j<s.length;j+=3){const k=3*s[j],w=s[j+1]+s[j+2];if(w<1e-7)continue;
-  const x=[p[k],p[k+1],p[k+2]],local=upper(diff(x,B)),b=plus(E,turn(local,joint,angle*s[j+2]/w));
-  for(let i=0;i<3;i++)p[k+i]+=Math.min(1,w)*(b[i]-x[i])}
+  const x=p[k]-B[0],y=p[k+1]-B[1],z=p[k+2]-B[2],u=U[0]*x+V[0]*y+Z[0]*z,v=U[1]*x+V[1]*y+Z[1]*z,h=U[2]*x+V[2]*y+Z[2]*z;
+  const f=s[j+2]/w,c=f===1?ca:Math.cos(angle*f),sn=f===1?sa:Math.sin(angle*f),q=(1-c)*(ax*u+ay*v+az*h),g=Math.min(1,w);
+  p[k]+=g*(E[0]+u*c+(ay*h-az*v)*sn+ax*q-p[k]);p[k+1]+=g*(E[1]+v*c+(az*u-ax*h)*sn+ay*q-p[k+1]);p[k+2]+=g*(E[2]+h*c+(ax*v-ay*u)*sn+az*q-p[k+2])}
  if((tilt||twist)&&arm.palm){
-  const along=unit(diff(W,E)),lateral=unit(cross(along,lower([0,0,1])));
-  for(let j=0;j<arm.palm.length;j+=2){const k=arm.palm[j]*3,weight=arm.palm[j+1],x=[p[k]-W[0],p[k+1]-W[1],p[k+2]-W[2]],rot=turn(turn(x,lateral,tilt),along,twist);
-   for(let i=0;i<3;i++)p[k+i]+=(rot[i]-x[i])*weight}
+  const along=unit(diff(W,E)),lateral=unit(cross(along,lower([0,0,1]))),rotate=x=>turn(turn(x,lateral,tilt),along,twist),a=rotate([1,0,0]),b=rotate([0,1,0]),d=rotate([0,0,1]);
+  for(let j=0;j<arm.palm.length;j+=2){const k=arm.palm[j]*3,w=arm.palm[j+1],x=p[k]-W[0],y=p[k+1]-W[1],z=p[k+2]-W[2];
+   p[k]+=w*(a[0]*x+b[0]*y+d[0]*z-x);p[k+1]+=w*(a[1]*x+b[1]*y+d[1]*z-y);p[k+2]+=w*(a[2]*x+b[2]*y+d[2]*z-z)}
  }
- return {wrist:W,elbow:E,shoulder:A};
+ let tip;if(D){const along=unit(diff(W,E)),lateral=unit(cross(along,lower([0,0,1])));tip=plus(W,turn(turn(lower(diff(D,C)),lateral,tilt),along,twist))}
+ return {wrist:W,elbow:E,shoulder:A,tip};
 }
 // Local endpoints follow ancestor rotations. Hips is never a solver DOF.
-function springPose(p,rig,offsets){
+function springPose(p,rig,offsets,contact=null){
+ let blocked=false;
  const add=(a,b,f=1)=>a.map((x,i)=>x+f*b[i]),sub=(a,b)=>add(a,b,-1),len=a=>Math.hypot(...a),unit=a=>a.map(x=>x/(len(a)||1)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
  const sample=([ids,d])=>d.map((x,k)=>x+ids.reduce((s,i)=>s+p[3*i+k],0)/ids.length);
  const nodes={},points={Hips:sample(rig.hip)},lines=[];
- for(const row of rig.rows){const n=nodes[row.name]={...row,a:sample(row.a),b:sample(row.b),parents:[]};for(let k=row.parent;k;k=nodes[k].parent)n.parents.push(k)}
- function aim(n,target,limit){const u=unit(sub(n.b,n.a)),v=unit(sub(target,n.a)),h=cross(u,v),axis=unit(h),t=Math.min(limit*Math.PI/180,Math.atan2(len(h),dot(u,v)));if(t<1e-6||len(h)<1e-7)return;
-  spin(n,axis,t)
+ for(const row of rig.rows){const n=nodes[row.name]={...row,a:sample(row.a),b:sample(row.b),parents:[],frame:[[1,0,0],[0,1,0],[0,0,1]]};for(let k=row.parent;k;k=nodes[k].parent)n.parents.push(k)}
+ function aim(n,target,limit){const u=unit(sub(n.b,n.a)),v=unit(sub(target,n.a)),arm=n.joint==='shoulder'&&contact,side=n.name.slice(-1);
+  const dir=arm?socketDirection(v,side,nodes.Chest.frame):v,h=cross(u,dir),axis=unit(h),t=Math.min(limit*Math.PI/180,Math.atan2(len(h),dot(u,dir)));if(t<1e-6||len(h)<1e-7)return;
+  const safe=arm?safeArmArc(p,n,axis,t,contact.barrier,contact.arms.find(a=>a.side===side)?.probes):t;
+  if(safe<t||dir!==v)blocked=true;
+  spin(n,axis,safe)
  }
  function spin(n,axis,t){if(Math.abs(t)<1e-7)return;
   const c=Math.cos(t),s=Math.sin(t),pivot=n.a;
   function rot(q){const x=sub(q,pivot);return add(add(add(pivot,x,c),cross(axis,x),s),axis,(1-c)*dot(x,axis))}
-  for(const m of Object.values(nodes))if(m===n||m.parents.includes(n.name)){m.a=rot(m.a);m.b=rot(m.b)}
+  // Rotate rest-space shape deltas by the parent frame before skinning.
+  const shape=rig.correctives?.[n.name];
+  if(shape){const basis=n.frame,dir=basis[shape.axis[0]?0:1],sign=shape.axis[0]||shape.axis[1];
+   const a=sign*dot(dir,axis)*t,u=clamp((a-shape.start)/(shape.peak-shape.start),0,1),gain=u*u*(3-2*u);
+   if(gain>0){const d=shape.data;for(let j=0;j<d.length;j+=4){const k=d[j]*3;for(let i=0;i<3;i++)p[k+i]+=gain*(basis[0][i]*d[j+1]+basis[1][i]*d[j+2]+basis[2][i]*d[j+3])}}
+  }
+  for(const m of Object.values(nodes))if(m===n||m.parents.includes(n.name)){m.a=rot(m.a);m.b=rot(m.b);m.frame=m.frame.map(x=>sub(rot(add(x,pivot)),pivot))}
   // Interpolate angle rather than the chord, preserving the neck radius.
   function vertex(i,w){const k=3*i,x=p[k]-pivot[0],y=p[k+1]-pivot[1],z=p[k+2]-pivot[2],a=axis[0],b=axis[1],d=axis[2];
    const C=w===1?c:Math.cos(t*w),S=w===1?s:Math.sin(t*w),h=(1-C)*(a*x+b*y+d*z);
@@ -757,6 +849,7 @@ function springPose(p,rig,offsets){
  }
  for(const n of Object.values(nodes)){
   if(['hip','knee','ankle'].includes(n.joint))continue;
+  if(contact?.barrier&&n.joint==='clavicle'&&n.name.endsWith('_L'))contact.barrier.update(p,contact.values);
   const d=offsets[n.name];
   // Share the head gesture with the cervical chain instead of folding the
   // whole angle into the short ring below the jaw. Explicit neck poses win.
@@ -769,7 +862,61 @@ function springPose(p,rig,offsets){
   if(n.joint!=='shoulder'&&n.joint!=='clavicle')lines.push([points[n.parent]||points.Hips,n.b]);
  }
  leg('L');leg('R');
- return {points,lines}
+ return {points,lines,nodes,blocked}
+}
+// Squared distance of two finite segments. Also handles parallel and point capsules.
+function capsuleDistance(a,b,c,d){
+ const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d[0]-c[0],vy=d[1]-c[1],vz=d[2]-c[2],x=a[0]-c[0],y=a[1]-c[1],z=a[2]-c[2];
+ const A=ux*ux+uy*uy+uz*uz,B=ux*vx+uy*vy+uz*vz,C=vx*vx+vy*vy+vz*vz,D=x*ux+y*uy+z*uz,F=x*vx+y*vy+z*vz,den=A*C-B*B;
+ let s=den>1e-14?Math.max(0,Math.min(1,(B*F-C*D)/den)):0,t=C>1e-12?(B*s+F)/C:0;
+ if(t<=0||t>=1||C<=1e-12){t=t<=0?0:1;s=A>1e-12?Math.max(0,Math.min(1,(B*t-D)/A)):0}
+ const X=x+ux*s-vx*t,Y=y+uy*s-vy*t,Z=z+uz*s-vz*t;return X*X+Y*Y+Z*Z
+}
+const mixPoint=(a,b,t)=>[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),a[2]+t*(b[2]-a[2])];
+function limbShells(rig,frame,poses){
+ const out=[],nodes=frame.nodes,profile=rig.capsules;
+ function add(name,a,b,lo=0,hi=1,gain=1){const spec=profile[name],scale=Math.hypot(...b.map((x,i)=>x-a[i]))/spec.length;
+  out.push({name,a:mixPoint(a,b,lo),b:mixPoint(a,b,hi),r:spec.radius*gain*Math.max(.65,Math.min(1.55,scale))})}
+ for(const [j,s] of ['L','R'].entries()){
+  const n=nodes['Upper_arm_'+s],p=poses[j],a=p?.shoulder||n.a,b=p?.elbow||n.b,c=p?.wrist||mixPoint(a,b,1+profile['Lower_arm_'+s].length/profile['Upper_arm_'+s].length);
+  add('Upper_arm_'+s,a,b,0,.70);add('Lower_arm_'+s,b,c,.33,1);add('Hand_'+s,c,p?.tip||mixPoint(b,c,1+profile['Hand_'+s].length/profile['Lower_arm_'+s].length),0,1.45);
+  for(const k of ['Upper_leg_','lower_leg_','Foot_']){const m=nodes[k+s];add(k+s,m.a,m.b,k==='Upper_leg_'?.18:0,1,k==='Upper_leg_'?.91:1)}
+ }
+ const waist=nodes.Spine,top=nodes.Chest,span=nodes.Shoulder_L.b.map((x,i)=>x-nodes.Shoulder_R.b[i]);
+ out.push({name:'Abdomen',a:waist.a,b:mixPoint(waist.b,top.b,.24),r:.39*Math.hypot(...span)});
+ return out
+}
+// Preserve normal adjacency at the hinge. Check the distal upper arm against
+// the forearm, but never reject a movement away from existing contact.
+function sweptLimbs(from,to,only=-1){
+ if(!from||!to)return false;
+ for(let i=0;i<to.length;i++)for(let j=i+1;j<to.length;j++){
+  if(only>=0&&!(i>=only&&i<only+3||j>=only&&j<only+3))continue;
+  const u=to[i],v=to[j],a=from[i],b=from[j];
+  if((i/3|0)===(j/3|0)&&i%3!==0)continue;
+  if((i/3|0)===(j/3|0)&&i%6>=3&&j===i+1)continue;
+  const r=(u.r+v.r)*(v.name==='Abdomen'&&u.name.startsWith('Upper_leg')?.82:(i/3|0)===(j/3|0)?.75:1),r2=r*r;
+  let outside=false,motion=0;
+  for(let k=0;k<3;k++){
+   if(Math.max(a.a[k],a.b[k],u.a[k],u.b[k])+r<Math.min(b.a[k],b.b[k],v.a[k],v.b[k])||Math.max(b.a[k],b.b[k],v.a[k],v.b[k])+r<Math.min(a.a[k],a.b[k],u.a[k],u.b[k])){outside=true;break}
+   motion=Math.max(motion,Math.abs(a.a[k]-u.a[k]),Math.abs(a.b[k]-u.b[k]),Math.abs(b.a[k]-v.a[k]),Math.abs(b.b[k]-v.b[k]))
+  }
+  if(outside||motion<1e-7)continue;
+  const limit=Math.min(r2,capsuleDistance(a.a,a.b,b.a,b.b))-1e-8,steps=Math.min(48,Math.ceil(3*motion/r));
+  for(let h=1;h<=steps;h++){const t=h/steps;if(capsuleDistance(mixPoint(a.a,u.a,t),mixPoint(a.b,u.b,t),mixPoint(b.a,v.a,t),mixPoint(b.b,v.b,t))<limit)return u.name+' / '+v.name}
+ }
+ return false
+}
+// Resolve the edited chain on a bones-only copy before touching skin weights.
+function constrainPose(p,rig,prior,desired,poses,cache){
+ if(!rig.capsules||prior===desired)return {offsets:desired};
+ const light=cache.light??={...rig,correctives:null,rows:rig.rows.map(n=>({...n,skin:[]}))};
+ const shells=o=>limbShells(rig,springPose(p,light,o,{arms:[]}),poses);
+ const base=shells(prior),hit=sweptLimbs(base,shells(desired));if(!hit)return {offsets:desired};
+ let lo=0,hi=1,best=prior;const names=new Set([...Object.keys(prior),...Object.keys(desired)]),zero=[0,0,0];
+ for(let j=0;j<6;j++){const t=(lo+hi)/2,o={};for(const k of names)o[k]=mixPoint(prior[k]||zero,desired[k]||zero,t);
+  if(sweptLimbs(base,shells(o)))hi=t;else{lo=t;best=o}}
+ return {offsets:best,hit}
 }
 function armEditor(canvas,cam,rotate,unroll,refresh,overModel){
  const box=document.createElement('div');box.style.cssText='display:none;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);z-index:9;width:min(315px,90%);background:#251d2bf5;color:#ffe9f2;border-radius:16px;padding:10px 13px;font:12px system-ui;text-align:center';
@@ -779,6 +926,7 @@ function armEditor(canvas,cam,rotate,unroll,refresh,overModel){
   const input=line.querySelector('input');input.oninput=()=>{angles[selected][j]=+input.value;input.nextElementSibling.textContent=input.value+'°';refresh()};return input});
  const buttons=[...box.querySelectorAll('button')],depth=box.querySelector('input'),value=box.querySelector('span'),tip=box.lastElementChild;
  const dots=['Л','П'].map(t=>{const el=document.createElement('div');el.textContent=t;el.style.cssText='display:none;pointer-events:none;position:absolute;z-index:6;transform:translate(-50%,-50%);width:25px;height:25px;border:2px solid #ffcdde;border-radius:50%;background:#452739cc;text-align:center;color:white;font:600 12px/25px system-ui';canvas.parentElement.append(el);return el});canvas.parentElement.append(box);
+ let accepted={},contactName=null;const shellCache={};
  let guard,topology,states=[{},{}];
  let enabled=false,selected=0,pose=[],targets=[null,null],slide=[0,0],drag=null;
  const labels={W0:'Левая кисть',W1:'Правая кисть',Spine:'Поясница',Chest:'Грудной отдел',Neck:'Шея',Head:'Голова'};
@@ -790,17 +938,31 @@ function armEditor(canvas,cam,rotate,unroll,refresh,overModel){
  for(const el of [picker,preset,depth,...wristInputs])el.style.minWidth='0';controls.lastChild.style.flexWrap='wrap';picker.parentElement.style.minWidth='0';depth.parentElement.style.flexWrap='wrap';depth.style.flex='1';
  const fold=document.createElement('button');fold.textContent='−';fold.type='button';fold.title='Свернуть / развернуть';fold.style.cssText='color:white;background:#61435a;border:0;border-radius:9px;padding:4px 8px';buttons[2].after(fold);fold.onclick=()=>{const hide=fold.textContent==='−';fold.textContent=hide?'+':'−';for(const el of [...box.children].slice(1))el.style.visibility=hide?'hidden':'';box.style.height=hide?'30px':'';box.style.overflow=hide?'hidden':'auto'};
  box.style.maxHeight='40%';box.style.overflow='auto';
+ // Count completed editor draws, not timer ticks. Keep the current pose live
+ // while the user drags joints. Discard warm-up; stop on tab changes.
+ const meter=document.createElement('button'),readout=document.createElement('div');meter.type='button';meter.textContent='Тест FPS';meter.title='120 кадров · двигайте суставы во время теста';meter.style.cssText='background:#604058;color:white;border:0;border-radius:9px;padding:5px 10px;cursor:pointer';controls.lastChild.append(meter);readout.style.cssText='color:#ffdfef;line-height:1.45;font-size:12px;font-variant-numeric:tabular-nums';controls.append(readout);
+ let sample=null;
+ function cancelTest(){sample=null;meter.textContent='Тест FPS';readout.textContent=''}
+ meter.onclick=()=>{if(sample){cancelTest();return}sample={warm:10,ms:[],last:0};readout.textContent='Разогрев · двигайте суставы';meter.textContent='Стоп';refresh()};
+ function recordFrame(){if(!sample)return;if(document.hidden){cancelTest();return}
+  const now=performance.now(),s=sample;if(s.warm-->0){s.last=now;refresh();return}
+  const dt=now-s.last;if(dt>0)s.ms.push(dt);s.last=now;
+  if(s.ms.length<120){if(s.ms.length%15===0)readout.textContent=`${s.ms.length}/120 · двигайте суставы`;refresh();return}
+  const a=s.ms.sort((x,y)=>x-y),avg=120000/a.reduce((x,y)=>x+y,0),worst=a[119],late=a.filter(x=>x>1000/60).length;
+  cancelTest();readout.textContent=`${avg.toFixed(1)} FPS · мин. ${(1000/worst).toFixed(1)} · p95 ${a[113].toFixed(1)} мс · >16,67 мс: ${late}/120`
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&sample)cancelTest()});
  const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg');overlay.style.cssText='position:absolute;pointer-events:none;z-index:5;overflow:hidden';canvas.parentElement.append(overlay);
  let key='W0',offsets={},frame={points:{},lines:[]},epoch=0;
  const wrist=()=>key==='W0'||key==='W1';
  function select(k){key=picker.value=k;selected=k==='W1'?1:0;wristInputs.forEach((el,j)=>{el.parentElement.style.display=wrist()?'grid':'none';el.value=angles[selected][j];el.nextElementSibling.textContent=el.value+'°'});depth.value=slide[k]||0;value.textContent=depth.value+' см';paint()}
  picker.onchange=()=>select(picker.value);
- function reset(){epoch++;offsets={};frame={points:{},lines:[]};states=[{},{}];for(const row of angles)row.fill(0);targets=[null,null];slide=[];drag=null;select(key)}
+ function reset(){epoch++;accepted=offsets={};contactName=null;pose=[];frame={points:{},lines:[]};states=[{},{}];for(const row of angles)row.fill(0);targets=[null,null];slide=[];drag=null;select(key)}
  buttons[2].onclick=()=>{reset();refresh()};
  function delta(dx,dy,dz){const {c,s,a,b,f}=cam();return unroll([(c*dx-s*b*dy)/f+s*a*dz,(s*dx+c*b*dy)/f-c*a*dz,a*dy/f+b*dz])}
  function screen(point){const {c,s,a,b,f,X,Y}=cam(),p=point.slice();rotate(p);return [X+f*(c*p[0]+s*p[1]),Y-f*(a*(p[2]-.686)-b*(s*p[0]-c*p[1]))]}
  const zero=[0,0,0],current=()=>wrist()?frame.points[key]:offsets[key]||zero;
- function write(k,v){if(k==='W0'||k==='W1')targets[+k[1]]=v;else{if(v)offsets[k]=v;else delete offsets[k];if(k.startsWith('Upper_arm')){const i=k.endsWith('L')?0:1;targets[i]=null;states[i]={}}}refresh()}
+ function write(k,v){contactName=null;if(k==='W0'||k==='W1')targets[+k[1]]=v;else{offsets={...offsets};if(v)offsets[k]=v;else delete offsets[k];if(k.startsWith('Upper_arm')){const i=k.endsWith('L')?0:1;targets[i]=null;states[i]={}}}refresh()}
  depth.oninput=()=>{epoch++;const dz=(+depth.value-(slide[key]||0))*.01,step=delta(0,0,dz);slide[key]=+depth.value;value.textContent=depth.value+' см';write(key,current().map((v,i)=>v+step[i]))};
  function paint(){overlay.style.display=enabled?'block':'none';const {points,lines}=frame;
   dots.forEach((el,i)=>{if(!enabled||!points['W'+i]){el.style.display='none';return}const [x,y]=screen(points['W'+i]);el.style.display='block';el.style.left=canvas.offsetLeft+x+'px';el.style.top=canvas.offsetTop+y+'px';el.style.background=key==='W'+i?'#aa396fee':'#452739cc'});
@@ -817,17 +979,25 @@ function armEditor(canvas,cam,rotate,unroll,refresh,overModel){
   function tick(now){if(id!==epoch)return;let dt=Math.min(.12,(now-last)/1000);last=now;while(dt>0){const t=Math.min(dt,.008);v-=(k*x+c*v)*t;x+=v*t;dt-=t}
    if(Math.abs(x)+Math.abs(v)*.12<.008){if(g.key.startsWith('W'))states[+g.key[1]]={};write(g.key,g.saved);if(g.arm)write(g.key.endsWith('L')?'W0':'W1',g.arm);return}
    write(g.key,from.map((a,i)=>g.base[i]+(a-g.base[i])*x));requestAnimationFrame(tick)}requestAnimationFrame(tick)}
- return {start,move,paint,get enabled(){return enabled},end,show(v){if(enabled===v)return;enabled=v;box.style.display=v?'block':'none';reset();refresh()},apply(p,data,tri,values){if(!enabled)return;
-  const rig=data.physics.contact.springRig;frame=rig?springPose(p,rig,offsets):{points:{},lines:[]};
-  const arms=data.physics.contact.handIK;
-  const changed=arms.map((arm,i)=>states[i].requested!==targets[i]||states[i].bend!==angles[i][0]||states[i].roll!==angles[i][1]);
+ return {start,move,paint(){paint();recordFrame()},get enabled(){return enabled},end,show(v){if(enabled===v)return;cancelTest();enabled=v;box.style.display=v?'block':'none';reset();refresh()},apply(p,data,tri,values){if(!enabled)return;
+  const rig=data.physics.contact.springRig;
+  if(rig?.capsules&&offsets!==accepted){const result=constrainPose(p,rig,accepted,offsets,pose.map((q,i)=>targets[i]?q:null),shellCache);contactName=result.hit;accepted=offsets=result.offsets}
+  const direct=offsets.Upper_arm_L||offsets.Upper_arm_R;
+  if(direct&&topology!==tri){guard=armBarrier(data,tri);topology=tri}
+  frame=rig?springPose(p,rig,offsets,direct?{barrier:guard,values,arms:data.physics.contact.handIK}:null):{points:{},lines:[]};
+  const arms=data.physics.contact.handIK.map(arm=>({...arm,chestFrame:frame.nodes?.Chest?.frame,correctives:rig?.correctives,localFrame:frame.nodes?.['Shoulder_'+arm.side]?.frame,directShoulder:!!offsets['Upper_arm_'+arm.side]}));
+  const parentStamp=JSON.stringify([offsets.Spine,offsets.Chest,offsets.Shoulder_L,offsets.Shoulder_R,offsets.Upper_arm_L,offsets.Upper_arm_R]);
+  const changed=arms.map((arm,i)=>{if(states[i].parentStamp!==parentStamp)states[i]={parentStamp};return states[i].requested!==targets[i]||states[i].bend!==angles[i][0]||states[i].roll!==angles[i][1]});
   if(changed.some(Boolean)&&(targets.some(Boolean)||angles.some(a=>a.some(Boolean)))){
    if(topology!==tri){guard=armBarrier(data,tri);topology=tri}guard.update(p,values)
   }
+  const active=pose.slice();
   pose=arms.map((arm,i)=>{const st=states[i];if(!changed[i])return armChain(p,arm,st.target,st.angles);
-   st.requested=targets[i];[st.bend,st.roll]=angles[i];return guardedArm(p,arm,targets[i],angles[i],st,guard)})
+   st.requested=targets[i];[st.bend,st.roll]=angles[i];const check=rig?.capsules?(prev,next)=>{
+    active[i]=prev;const a=limbShells(rig,frame,active);active[i]=next;const hit=sweptLimbs(a,limbShells(rig,frame,active),i*6);if(hit)contactName=hit;return hit}:null;
+   return active[i]=guardedArm(p,arm,targets[i],angles[i],st,guard,check)})
   pose.forEach(({wrist,elbow,shoulder},i)=>{frame.points['W'+i]=wrist;frame.points['Upper_arm_'+(i?'R':'L')]=elbow;frame.points['Shoulder_'+(i?'R':'L')]=shoulder;frame.lines.push([frame.points.Chest,shoulder],[shoulder,elbow],[elbow,wrist])})
- },report(solver){if(enabled)tip.textContent=!wrist()?'Тяните сустав · Таз зафиксирован':states[selected].blocked?(states[selected].slid?'Скольжение · '+(solver.peak*1000).toFixed(1)+' мм':'Упор · Ведите вдоль поверхности'):solver.hits?`Контакт · ${solver.hits} вершин · ${(solver.peak*1000).toFixed(1)} мм`:'По модели — цель · По фону — камера'}}
+ },report(solver){if(enabled)tip.textContent=contactName?'Контакт сегментов · Измените направление':!wrist()?(frame.blocked?'Контакт руки · Измените глубину':'Тяните сустав · Таз зафиксирован'):states[selected].blocked?(states[selected].slid?'Скольжение · '+(solver.peak*1000).toFixed(1)+' мм':'Упор · Ведите вдоль поверхности'):solver.hits?`Контакт · ${solver.hits} вершин · ${(solver.peak*1000).toFixed(1)} мм`:'По модели — цель · По фону — камера'}}
 }
 // Collision shell follows the posed mesh, inset only where a material allows
 // compression. A swept segment tests the entire move, including a large click.
@@ -840,31 +1010,44 @@ function armBarrier(data,tri){
  const ring=new Map();for(const g of zones)if(g.chest54)for(const [a,b] of g.grip.edges||[]){if(!ring.has(a))ring.set(a,[]);if(!ring.has(b))ring.set(b,[]);ring.get(a).push(b);ring.get(b).push(a)}
  const mobile=[...ring],buf=new Float32Array(mobile.length*3);
  let shell,norm,allow,root;
- function build(ids){const node={};if(ids.length<=16){node.ids=ids;return node}
+ function build(ids){const node={a:Infinity,b:Infinity,c:Infinity,d:-Infinity,e:-Infinity,f:-Infinity,l:null,r:null,ids:null};if(ids.length<=16){node.ids=ids;return node}
   let axis=0,width=0;for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity;for(const j of ids){const x=shell[3*tri[j]+k];lo=Math.min(lo,x);hi=Math.max(hi,x)}if(hi-lo>width){width=hi-lo;axis=k}}
   ids.sort((a,b)=>shell[3*tri[a]+axis]-shell[3*tri[b]+axis]);let mid=ids.length>>1;node.l=build(ids.slice(0,mid));node.r=build(ids.slice(mid));return node
  }
- function fit(node){let a=Infinity,b=a,c=a,d=-a,e=d,f=d;
-  if(node.ids){for(const j of node.ids)for(let i=0;i<3;i++){const k=3*tri[j+i],x=shell[k],y=shell[k+1],z=shell[k+2];a=Math.min(a,x);b=Math.min(b,y);c=Math.min(c,z);d=Math.max(d,x);e=Math.max(e,y);f=Math.max(f,z)}}
-  else{const {l,r}=node;fit(l);fit(r);a=Math.min(l.a,r.a);b=Math.min(l.b,r.b);c=Math.min(l.c,r.c);d=Math.max(l.d,r.d);e=Math.max(l.e,r.e);f=Math.max(l.f,r.f)}
-  node.a=a;node.b=b;node.c=c;node.d=d;node.e=e;node.f=f
- }
- function update(p,values){if(!shell||shell.length!==p.length){shell=new Float32Array(p.length);norm=new Float32Array(p.length);allow=new Float32Array(p.length/3)}shell.set(p);norm.fill(0);allow.fill(0);
+ let fit;
+ // Topology is fixed. Only faces touching compressible vertices outside
+ // the chest need area normals; the chest uses its own offset surface.
+ const movable=new Set();for(const g of zones)for(let j=0;j<g.w.length;j+=2)if(!ring.has(g.w[j]))movable.add(g.w[j]);
+ const normalFaces=Uint32Array.from(faces.filter(j=>movable.has(tri[j])||movable.has(tri[j+1])||movable.has(tri[j+2])));
+ const mobileIds=Uint32Array.from(guard.vertices.filter(i=>movable.has(i)||ring.has(i)));
+ let snapshot,oldBreast,oldPregnant;const cachedSurface=new Float32Array(3*mobile.length);
+ function update(p,values){
+  // Skip BVH refit for a wrist-only edit; invalidate on any collider change.
+  const size=values['Размер груди'],pregnant=values.Pregnant;
+  if(snapshot?.length===p.length&&oldBreast===size&&oldPregnant===pregnant){let clean=true;
+   for(const i of guard.vertices){const k=3*i;if(snapshot[k]!==p[k]||snapshot[k+1]!==p[k+1]||snapshot[k+2]!==p[k+2]){clean=false;break}}if(clean)return}
+  let reuse=snapshot?.length===p.length&&oldBreast===size&&oldPregnant===pregnant;
+  if(reuse)for(const [i] of mobile){const k=i*3;if(snapshot[k]!==p[k]||snapshot[k+1]!==p[k+1]||snapshot[k+2]!==p[k+2]){reuse=false;break}}
+  const reweight=snapshot?.length!==p.length||oldBreast!==size||oldPregnant!==pregnant;
+  if(snapshot?.length!==p.length)snapshot=new Float64Array(p.length);snapshot.set(p);oldBreast=size;oldPregnant=pregnant;
+  if(!shell||shell.length!==p.length){shell=new Float32Array(p.length);norm=new Float32Array(p.length);allow=new Float32Array(p.length/3)}shell.set(p);norm.fill(0);if(reweight){allow.fill(0);
   for(const g of zones){const key=g.chest54?'Breast':g.name.split('.')[0],mat=cfg.materials[key];if(!mat)continue;
    const gain=key==='Breast'?pullGain(mat.pull,values['Размер груди']):key==='Abdomen'?1-.9*(values.Pregnant||0):1;
    for(let i=0;i<g.w.length;i+=2){const k=g.w[i];allow[k]=Math.max(allow[k],gain*g.w[i+1]*Math.min(key==='Breast'?(guard.breastDepth??guard.maxDepth):guard.maxDepth,mat.limit)*mat.compliance)}
   }
-  for(const j of faces){const a=3*tri[j],b=3*tri[j+1],c=3*tri[j+2];if(!allow[tri[j]]&&!allow[tri[j+1]]&&!allow[tri[j+2]])continue;
+  }
+  for(const j of normalFaces){const a=3*tri[j],b=3*tri[j+1],c=3*tri[j+2];if(!allow[tri[j]]&&!allow[tri[j+1]]&&!allow[tri[j+2]])continue;
    const x=p[b]-p[a],y=p[b+1]-p[a+1],z=p[b+2]-p[a+2],u=p[c]-p[a],v=p[c+1]-p[a+1],w=p[c+2]-p[a+2];
    for(let i=0;i<3;i++){const k=3*tri[j+i];norm[k]+=y*w-z*v;norm[k+1]+=z*u-x*w;norm[k+2]+=x*v-y*u}
   }
-  for(const i of guard.vertices){if(!allow[i])continue;const k=i*3,t=allow[i]/(Math.hypot(norm[k],norm[k+1],norm[k+2])||1);if(ring.has(i)){shell[k+1]+=allow[i];continue}for(let j=0;j<3;j++)shell[k+j]-=norm[k+j]*t}
-  for(let pass=0;pass<12;pass++){
+  for(const i of mobileIds){if(!allow[i])continue;const k=i*3,t=allow[i]/(Math.hypot(norm[k],norm[k+1],norm[k+2])||1);if(ring.has(i)){shell[k+1]+=allow[i];continue}for(let j=0;j<3;j++)shell[k+j]-=norm[k+j]*t}
+  if(!reuse)for(let pass=0;pass<12;pass++){
    let i=0;for(const [v,neighbours] of mobile){const k=3*v;
     for(let a=0;a<3;a++){let sum=0;for(const u of neighbours)sum+=shell[u*3+a];buf[i++]=sum/neighbours.length}}
    i=0;for(const [v] of mobile){const k=3*v,t=Math.min(.62,allow[v]*150);for(let a=0;a<3;a++)shell[k+a]+=t*(buf[i++]-shell[k+a])}
   }
-  root??=build(faces);fit(root)
+  for(let i=0;i<mobile.length;i++){const k=3*mobile[i][0];for(let j=0;j<3;j++){if(reuse)shell[k+j]=cachedSurface[i*3+j];else cachedSurface[i*3+j]=shell[k+j]}}
+  if(!root){root=build(faces);fit=compileRefit(root,tri)}fit(shell)
  }
  let x,y,z,u,v,w,t,nx,ny,nz,loss;
  function visit(q){if(Math.max(x,x+u*t)<q.a||Math.min(x,x+u*t)>q.d||Math.max(y,y+v*t)<q.b||Math.min(y,y+v*t)>q.e||Math.max(z,z+w*t)<q.c||Math.min(z,z+w*t)>q.f)return;
@@ -881,11 +1064,11 @@ function armBarrier(data,tri){
 }
 // Limit the IK target, not the skin. Re-solve the two links after each
 // correction; if the new sweep still crosses the body, keep the last safe pose.
-function guardedArm(p,arm,target,angles,state,barrier){
+function guardedArm(p,arm,target,angles,state,barrier,check=null){
  if(!target&&!angles.some(Boolean)){state.target=null;state.angles=[0,0];state.blocked=false;return armChain(p,arm,null)}
- if(!state.light){const ids=new Set(arm.probes),subset=(src,n)=>{let out=[];for(let j=0;j<src.length;j+=n)if(ids.has(src[j]))for(let k=0;k<n;k++)out.push(src[j+k]);return out};state.light={...arm,skin:subset(arm.skin,3),palm:subset(arm.palm,2)};
+ if(!state.light){const ids=new Set(arm.probes),subset=(src,n)=>{let out=[];for(let j=0;j<src.length;j+=n)if(ids.has(src[j]))for(let k=0;k<n;k++)out.push(src[j+k]);return out};state.light={...arm,partial:true,skin:subset(arm.skin,3),palm:subset(arm.palm,2)};
   state.proxies=new Map();const {skin,palm}=state.light;
-  for(let j=0;j<skin.length;j+=3)state.proxies.set(skin[j],{...arm,skin:skin.slice(j,j+3),palm:[]});
+  for(let j=0;j<skin.length;j+=3)state.proxies.set(skin[j],{...arm,partial:true,skin:skin.slice(j,j+3),palm:[]});
   for(let j=0;j<palm.length;j+=2)state.proxies.get(palm[j]).palm=palm.slice(j,j+2)
  }
  // Resolve contacts in target space. Project the rejected component onto
@@ -897,7 +1080,7 @@ function guardedArm(p,arm,target,angles,state,barrier){
  function copy(out){for(const i of ids){const k=i*3;out[k]=p[k];out[k+1]=p[k+1];out[k+2]=p[k+2]}}
  // The anchor rings must be sampled from the unmodified pose on each trial.
  function solve(out,goal,turn){copy(out);return armChain(out,light,goal,turn,p)}
- const initial=solve(start,previous,prior);let safe=previous,safeTurn=prior,base=initial.wrist;
+ const initial=solve(start,previous,prior);let safe=previous,safeTurn=prior,base=initial.wrist,acceptedPose=initial;
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
  const requested=target||base,steps=Math.min(10,Math.max(1,Math.ceil(Math.hypot(...sub(requested,base))/.05)));
  const delta=sub(requested,base).map(v=>v/steps);state.blocked=false;state.slid=false;
@@ -906,7 +1089,8 @@ function guardedArm(p,arm,target,angles,state,barrier){
   const original=goal.slice();
   for(let pass=0;pass<(barrier.passes||8);pass++){
    const q=solve(trial,goal,turn),hit=barrier.sweep(start,trial,ids);
-   if(!hit){safe=goal;safeTurn=turn;base=q.wrist;accepted=true;copyFromTrial();break}
+   if(!hit&&check?.(acceptedPose,q)){state.blocked=true;break}
+   if(!hit){acceptedPose=q;safe=goal;safeTurn=turn;base=q.wrist;accepted=true;copyFromTrial();break}
    state.blocked=true;
    const k=hit.index*3,n=hit.n,eps=.00035;
    // Numerical derivative at the tested pose includes elbow rotation.
@@ -924,10 +1108,10 @@ function guardedArm(p,arm,target,angles,state,barrier){
   }
   if(!accepted){
    // Keep the longest safe prefix rather than cancelling an entire drag.
-   let lo=0,hi=1;const from=base,old=safeTurn;
+   let lo=0,hi=1;const from=base,old=safeTurn,origin=acceptedPose;
    for(let pass=0;pass<7;pass++){
     const f=(lo+hi)*.5,g=from.map((v,i)=>v+(goal[i]-v)*f),a=old.map((v,i)=>v+(turn[i]-v)*f);
-    const q=solve(trial,g,a);if(barrier.sweep(start,trial,ids))hi=f;else{lo=f;safe=g;safeTurn=a;base=q.wrist}
+    const q=solve(trial,g,a);if(barrier.sweep(start,trial,ids)||check?.(origin,q))hi=f;else{acceptedPose=q;lo=f;safe=g;safeTurn=a;base=q.wrist}
    }
    if(!lo)break;solve(start,safe,safeTurn)
   }
@@ -935,6 +1119,39 @@ function guardedArm(p,arm,target,angles,state,barrier){
  }
  function copyFromTrial(){for(const i of ids){const k=3*i;start[k]=trial[k];start[k+1]=trial[k+1];start[k+2]=trial[k+2]}}
  state.target=safe;state.angles=safeTurn.slice();return armChain(p,arm,safe,state.angles)
+}
+
+// Seat reaction in world metres. The caller supplies freshly skinned vertices,
+// not last frame's deformed points. Hard unilateral exclusion is a separate pass.
+function seatResponse(regions,contact){
+ const spec=contact?.seat;if(!spec)return null;
+ const zones=spec.groups.map(name=>{
+  const w=regions.find(r=>r.name===name).w,mat=contact.materials[name.split('.')[0]];
+  return {name,w,mat,sign:name.endsWith('.L')?1:-1,peak:0,pressure:0,spread:0,band:new Float32Array(w.length/2)}
+ });
+ const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ function reset(){for(const z of zones){z.pressure=z.peak=z.spread=0;z.band.fill(0)}}
+ function apply(a,e,seat,dt){
+  const inv=1/(e[0]*e[0]+e[2]*e[2]);
+  for(const z of zones){const {w,mat,band}=z;let peak=0;if(!seat&&!z.pressure)continue;const decay=Math.exp(-mat.recovery*dt);
+   if(seat)for(let k=0;k<w.length;k+=2){
+    const i=w[k]*3,u=a[i],v=a[i+1],x=e[0]*u+e[4]*v+e[12],f=e[2]*u+e[6]*v+e[14];
+    const d=seat.h-e[9]*a[i+2]-e[13],rim=Math.min(x-seat.x0,seat.x1-x,f-seat.z0,seat.z1-f);
+    const footprint=smooth(1+rim/.012)*smooth((.095-d)/.04);
+    if(d>0)peak=Math.max(peak,footprint*w[k+1]*Math.min(mat.limit,d*mat.compliance));
+    const near=smooth(1+d/spec.band)*smooth(1+rim/.035)*footprint;
+    band[k/2]=Math.max(near,band[k/2]*decay);
+   }
+   z.peak=peak;z.pressure+=(peak-z.pressure)*(1-Math.exp(-(peak>z.pressure?spec.loadRate:mat.recovery)*dt));
+   if(z.pressure<1e-6){z.pressure=0;band.fill(0)}
+   z.spread=z.pressure*mat.redistribute*spec.spread;
+   if(!z.spread)continue;
+   for(let k=0;k<w.length;k+=2){const i=w[k]*3,dx=z.sign*z.spread*w[k+1]*band[k/2];
+    a[i]+=dx*e[0]*inv;a[i+1]+=dx*e[4]*inv;
+   }
+  }
+ }
+ return {zones,apply,reset}
 }
 /*ResponseEnd*/
 let responseModel;
