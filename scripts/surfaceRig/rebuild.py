@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 here=Path(__file__).resolve().parent;root=here.parents[1];k='Anatomia' if (root/'Anatomia-Studio.html').exists() else 'Body';r=root/'reference/models'/('anatomia' if k=='Anatomia' else 'body');src=r/'Blender/Anatomia.blend' if k=='Anatomia' else r/'Blender/Body.blend';fbx=r/'FBX/Anatomia.fbx' if k=='Anatomia' else r/'FBX/Body.fbx';html=root/(k+'-Studio.html');report=root/'model-release.json';env=dict(os.environ,MALLOC_ARENA_MAX='2',MALLOC_MMAP_THRESHOLD_='131072',OPENBLAS_NUM_THREADS='1')
 def run(name,*args):subprocess.run([sys.executable,str(here/name),*map(str,args)],env=env,check=True)
 if '--stamp-only' not in sys.argv:
+ run("interaction.py",src);run("verify_interaction.py",src)
  run('verify.py',src);run('verify_anatomy.py',src)
  with TemporaryDirectory(dir=fbx.parent) as tmp:
   # Keep texture paths relative to their final folder during export.

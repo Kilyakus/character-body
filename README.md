@@ -74,3 +74,8 @@ Corrective.Upper_arm_L/R и Corrective.Upper_leg_L/R — автоматичес�
 Blender: Body → модификаторы → Kinetica · Seat → Enabled, Seat Z (локальная Z горизонтальной плоскости), Load 0…1. Включать для сидячей позы. Поле Kinetica.SeatPressure — величина сжатия в метрах. Проверка: python scripts/surfaceRig/verify_seat.py путь_к_blend. FBX несёт схему contact.seat, а не исполняемый граф. Программный отклик seatResponse использует маски Glute и Thigh.
 
 Коррекции бёдер, контактные узлы, экспорт: [NATIVE.md](docs/NATIVE.md).
+
+
+## Настройка контакта в Blender
+
+Body 1.53 · `reference/models/body/Blender/Body.blend`: Body → Custom Properties → `Kinetica.*`, Weight Paint → `Soft.Back`, объект Dick → `Contact.Module`, BodyRig → Pose Mode → `Rephlexia.*` на 30 фалангах. Пять `Kinetica.Evaluated.*` — выходы драйверов. После сохранения запустите `npm run sync:model` из корня Body (Python, bpy 5.3.1, NumPy и Node.js). Результат: обновлённый FBX, Body.anatomy.json и контрольные суммы. Профиль читается без Anatomia. Полная симуляция пары и адаптивная кисть остаются функциями Anatomia.

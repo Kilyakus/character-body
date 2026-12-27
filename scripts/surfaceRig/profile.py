@@ -22,4 +22,11 @@ physics=json.loads(b['PhysicsSchema']);profile['materials']=physics['contact']['
 for name in profile['groups']:
  g=b.vertex_groups[name].index;profile['maskWeights'][name]=[a for v in b.data.vertices for w in v.groups if w.group==g and w.weight>0 for a in (v.index,round(w.weight,7))]
 profile['joints']=physics['contact']['springRig']['limits'];profile['topology']={'mesh':'Body','vertices':len(b.data.vertices),'indices':'original control points before UV splits'}
+profile.update(mass=physics['mass'],grip=physics['contact']['grip'])
+for key in [b'PhysicsSchema',b'BodySchema']:
+ cfg=json.loads(props[key]);cfg=cfg.get('physics',cfg);assert cfg['mass']==profile['mass'] and cfg['contact']['grip']==profile['grip']
+interaction=physics['contact']['interaction']
+assert interaction==json.loads(props[b'BodySchema'])['physics']['contact']['interaction']==json.loads(props[b'PhysicsSchema'])['contact']['interaction']
+profile.update(interaction=interaction,friction=physics['contact']['friction'],chainDamping=physics['chains'][0]['damping'],chainInertia=physics['grab']['module']['passive']['acceleration'])
+for row in physics['regions']:profile['maskWeights']['Soft.'+row['name']]=row['w']
 file.with_suffix('.anatomy.json').write_text(json.dumps(profile,ensure_ascii=False,separators=(',',':')))

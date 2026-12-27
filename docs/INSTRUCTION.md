@@ -74,3 +74,8 @@ scene.add(model.group);
 ### Сжатие и сведение
 
 «Рука» действует в плоскости экрана. Для нажатия в сторону корпуса поверните камеру в профиль. При сближении сторон применяется плавное ограничение относительно локальной средней линии. Давление к корпусу частично перераспределяется в стороны, а при сведении — вперёд. Это приближённое ограничение мягких тканей, без точного расчёта внутреннего объёма. Край захвата закреплён. Параметры находятся в `PhysicsSchema.breastDynamics.contact`. В Blender управление выполняется в `Grab • Anchored`. Для проверки запустите `python scripts/surfaceRig/verify_compression.py reference/models/body/Blender/Body.blend`.
+
+
+## Настройка контакта в Blender
+
+Body 1.52 · `reference/models/body/Blender/Body.blend`: Body → Custom Properties → `Kinetica.*`, Weight Paint → `Soft.Back`, объект Dick → `Contact.Module`, BodyRig → Pose Mode → `Rephlexia.*` на 30 фалангах. Пять `Kinetica.Evaluated.*` — выходы драйверов. После сохранения запустите `npm run sync:model` из корня Body (Python, bpy 5.3.1, NumPy и Node.js). Результат: обновлённый FBX, Body.anatomy.json и контрольные суммы. Профиль читается без Anatomia. Полная симуляция пары и адаптивная кисть остаются функциями Anatomia.
