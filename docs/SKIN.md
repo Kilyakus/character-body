@@ -1,0 +1,1 @@
+Material 0.48.0 · RGB linear, roughness 0.59, specular IOR level 0.24. Body: Цвет · Кожа. Face: Тон кожи. В сборке Face читает RGB Body. AnatomiaNeckFade — вес на стыке. Solid Texture — приближённый предпросмотр; обновление требует разрешения встроенных скриптов. В сборке использовать character-body 1.54.1 и character-face 3.11.0 из node_modules. FBX не переносит графы Blender.
