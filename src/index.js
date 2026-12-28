@@ -3,7 +3,7 @@ import {BODY_BONE_MAP, BODY_BONE_PARTS, buildBodyBindings, BodyPartForBone} from
 export * from './bindings.js';
 export * from './assets.js';
 export {createBodyModelBuilder};
-export const BODY_PLUGIN_ID='character-body', BODY_VERSION='1.55.0';
+export const BODY_PLUGIN_ID='character-body', BODY_VERSION='1.56.0';
 export function createBody({THREE, FBXLoader, ...defaults}={}) {
   const build=options=>createBodyModelBuilder(THREE,FBXLoader)({...defaults,...options});
   return Object.freeze({id:BODY_PLUGIN_ID,version:BODY_VERSION,build,
