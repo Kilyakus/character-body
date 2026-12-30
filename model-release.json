@@ -1,10 +1,10 @@
 {
-  "version": "1.56.0",
+  "version": "1.56.1",
   "sha256": {
-    "reference/models/body/Blender/Body.blend": "bf65e42b5788532ad553303d0b68269f0ab0f1c76d49301dfa28aa4668a8f5d6",
-    "reference/models/body/FBX/Body.fbx": "07e8c3ca49b8e0d804c585d2f4fe081fd9c80831593a614078fcccd32dc6d737",
-    "Body-Studio.html": "e74ba9182a67983a122bcefbc543998b3073034879930a206b6aee98160b5a20",
-    "reference/models/body/FBX/Body.anatomy.json": "4c35b26e784074e6fcc303612f576f2589071c76bda0c41f4cebcef6d4d9f7c2",
+    "reference/models/body/Blender/Body.blend": "7e6fff5c4c307ad347a628fc37b1c8e5d268b6f1b64e1bde821202ef22c6ca6c",
+    "reference/models/body/FBX/Body.fbx": "838147d473168b4182d274b1fefb476056b8b37bc8a60b1876f6f1cd07162e1f",
+    "Body-Studio.html": "75b0c40626101584a277aad846e3f4b82fad1a7bd86b7e56c93caeb976391dfc",
+    "reference/models/body/FBX/Body.anatomy.json": "0ed290a7a7ba61963e9b7fabacd30e81ad2d1a973e807cb96fa0433f1994edf8",
     "reference/models/body/Textures/3 Runtime/BodyLightMasks.png": "2c45f4e0990a4e57b459bca9329c0edc5783b635179b2a53782a412c9bd3efce",
     "reference/models/body/Textures/3 Runtime/BodyAccentMasks.png": "276ab867a5a9d4544db0b852a9f1ebe34cf549750596872ecd631a1871815471",
     "reference/models/body/Textures/3 Runtime/BodyArt.png": "f66889eba8e8df46cf60f033c7f95dad5c6225992684ec49e9c0eec980f322e8",

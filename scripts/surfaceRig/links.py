@@ -88,4 +88,5 @@ if not t.nodes.get('Kinetica · Links'):
  visit(next(n for n in t.nodes if n.type=='GROUP_OUTPUT'))
  for n in list(t.nodes):
   if n.name not in keep:t.nodes.remove(n)
+runpy.run_path(str(Path(__file__).with_name('joint_rules.py')))['sync'](rig,cl)
 d['physics']['grab']=s['grab'];b['PhysicsSchema']=json.dumps(s,separators=(',',':'));b['BodySchema']=json.dumps(d,ensure_ascii=False,separators=(',',':'));bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(p))
